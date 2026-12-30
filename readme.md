@@ -1,64 +1,61 @@
+# Portfólio de Kaique Caitano
 
-# ⚔️ Kaique Dev - Portfólio Interativo
+[![Kaique Caitano, desenvolvedor backend](images/og-image.png)](https://kaiquecaitanodev.vercel.app)
 
-![Portfólio Preview](/images/print_page-1000.webp)
+Meu portfólio como desenvolvedor backend, em português e inglês: projetos com a arquitetura explicada, stack, artigo publicado e trajetória.
 
-Bem-vindo ao repositório do meu portfólio pessoal. Este projeto não é apenas uma vitrine das minhas habilidades como desenvolvedor Backend e Full Stack, mas também um experimento de **IHC (Interação Humano-Computador)** e **UX Design**.
+**Site:** https://kaiquecaitanodev.vercel.app
 
-O portfólio foi construído com uma arquitetura de "Dupla Identidade", permitindo que o visitante escolha como quer consumir o conteúdo: através de uma experiência imersiva de RPG de Fantasia ou uma visualização limpa e corporativa.
+*English: my backend developer portfolio, available in Portuguese and English. Use the PT/EN button at the top of the site to switch languages.*
 
-## ✨ Features Principais
+## Como foi feito
 
-* 🎭 **Sistema de Temas Dinâmicos:** Alternância em tempo real entre o modo "RPG/Fantasia" e o modo "Profissional/Normal" (manipulação de DOM, CSS Classes e tipografia via JS).
-* 🌍 **Internacionalização (i18n) Nativa:** Suporte bidimensional a Português (PT-BR) e Inglês (EN-US) construído do zero com Vanilla JavaScript (sem bibliotecas externas).
-* 📱 **Design 100% Responsivo:** Layout adaptável para Desktops, Tablets e Celulares utilizando CSS Grid e Flexbox.
-* 🎨 **Micro-interações & Animações:** Efeitos de Scroll Reveal, cursores personalizados em SVG, partículas CSS animadas e botões interativos.
-* 🛡️ **Performance & Semântica:** Código HTML semântico e otimizado para carregamento rápido.
+- **HTML e JavaScript puros**, sem framework, com módulos nativos do navegador.
+- **Tailwind CSS compilado.** O CSS pronto fica no repositório, então o site não precisa de build para ser publicado.
+- **Conteúdo separado do visual.** Cada texto tem PT e EN lado a lado, e um script avisa se faltar uma tradução.
+- **Idioma e tema lembrados.** Na primeira visita, o idioma segue o do navegador.
+- **Uso por teclado**, textos alternativos e respeito à opção de reduzir animações.
 
-## 🛠️ Tecnologias Utilizadas
-
-Este projeto foi desenvolvido focado nos fundamentos da web, garantindo leveza e total controle sobre a interface:
-
-* **HTML5** (Estrutura semântica)
-* **CSS3** (Variáveis, Grid, Flexbox, Animations, Media Queries)
-* **Vanilla JavaScript** (Lógica de temas, idiomas e manipulação de DOM)
-* **Google Fonts** (Cinzel, IM Fell English, Material Symbols)
-
-## 📁 Estrutura de Arquivos
-
-A lógica de internacionalização e temas foi separada para manter o código limpo e escalável:
+## Estrutura
 
 ```text
-📦 portfolio
- ┣ 📂 images/         # Imagens conceituais, ícones e vídeos
- ┣ 📂 js/
- ┃ ┣ 📜 content.js    # Dicionário de dados (Textos em PT/EN e RPG/Normal)
- ┃ ┣ 📜 theme.js      # Lógica central de troca de temas e idiomas
- ┃ ┗ 📜 script.js     # Interações de UI (Scroll Reveal, etc.)
- ┣ 📜 index.html      # Estrutura principal
- ┣ 📜 style.css       # Estilos globais e de responsividade
- ┗ 📜 README.md       # Documentação do projeto
+content/      textos, projetos, seções e dados de contato
+js/           idioma (i18n.js) e montagem da página (main.js)
+styles/       input.css (para editar) e site.css (gerado)
+scripts/      verificação do conteúdo e modelo da imagem de prévia
+images/       ícones e imagem de prévia
+index.html    estrutura da página
 ```
 
-## 🚀 Como rodar localmente
+## Rodar no computador
 
-1. Clone este repositório:
-   ```bash
-   git clone [https://github.com/kaique12santos/portifolio.git](https://github.com/kaique12santos/portifolio.git)
-   ```
-2. Abra a pasta do projeto no seu editor de código favorito (ex: VS Code).
-3. Utilize a extensão **Live Server** ou abra o arquivo `index.html` diretamente no seu navegador.
+É preciso ter o Node.js instalado.
 
-## 🧠 Lógica de Internacionalização (Como funciona)
+```bash
+git clone https://github.com/kaique12santos/portifolio.git
+cd portifolio
+npm install
+```
 
-O sistema de idiomas e temas não recarrega a página. Ele utiliza o atributo `data-key` no HTML para mapear os elementos. O arquivo `theme.js` intercepta o clique do usuário, cruza as variáveis de estado (`currentLang` e `currentMode`) e busca o texto correspondente no dicionário do `content.js`, injetando via `innerHTML`.
+Depois, abra a pasta com um servidor local, como a extensão **Live Server** do VS Code. Abrir o `index.html` com dois cliques não funciona, porque o navegador bloqueia os módulos.
 
-## 📬 Contato
+## Atualizar
 
-Caso queira trocar uma ideia sobre código, arquitetura ou oportunidades:
+| Para mudar | Edite | Depois rode |
+|---|---|---|
+| Textos | `content/texts.js` | `npm run check` |
+| Projetos | `content/projects.js` | `npm run check` |
+| Números, stack, trajetória e cursos | `content/sections.js` | `npm run check` |
+| Contato e currículo | `content/profile.js` | |
+| Visual | `index.html`, `js/main.js` ou `styles/input.css` | `npm run css` |
 
-* **LinkedIn:** [Acessar Perfil](https://www.linkedin.com/in/kaique-caitano-b68b902ba/)
-* **E-mail:** kaiquecaitano334@gmail.com
+Durante mudanças no visual, `npm run css:watch` atualiza o CSS a cada alteração.
 
----
-⌨️ Forjado com dedicação e café por Kaique Caitano.
+## Versão anterior
+
+A primeira versão tinha dois modos, RPG de fantasia e profissional. Ela está guardada na tag [`v1.0-rpg`](https://github.com/kaique12santos/portifolio/tree/v1.0-rpg).
+
+## Contato
+
+- LinkedIn: https://www.linkedin.com/in/kaiquecaitanodev
+- E-mail: kaiquecaitano334@gmail.com
