@@ -1,3 +1,17 @@
+// Cursos do currículo. Os nomes ficam no idioma original.
+export const courses = [
+  { name: 'Arquitetura de Software & Design de Sistemas Modernos', by: 'Udemy, 2026' },
+  { name: 'Design Patterns em TypeScript', by: 'Udemy, 2026' },
+  { name: 'JavaScript e TypeScript do Básico ao Avançado', by: 'Udemy, 2026' },
+  { name: 'Lógica de Programação e Estrutura de Dados com JavaScript', by: 'Udemy, 2026' },
+  { name: 'Docker Completo do Zero', by: 'Udemy, 2026' },
+  { name: 'Jenkins CI/CD com Gitflow', by: 'Udemy, 2026' },
+  { name: 'AWS para Iniciantes', by: 'Udemy, 2026' },
+  { name: 'Spec Driven Development', by: 'Udemy, 2026' },
+  { name: 'Fundamentos do Scrum', by: 'Udemy, 2026' },
+  { name: 'Engaging Stakeholders for Success', by: 'Cisco, 2025' },
+];
+
 // Listas das seções. Texto igual nos dois idiomas é uma string simples.
 export const numbers = [
   { value: '35+', label: { pt: 'rotas REST no SisLab', en: 'REST routes in SisLab' } },
@@ -7,12 +21,12 @@ export const numbers = [
 ];
 
 export const stack = [
-  { icon: 'code', name: { pt: 'Backend e APIs', en: 'Backend & APIs' }, items: ['Node.js', 'Express', 'NestJS', 'Java', 'Spring Boot', 'REST', 'JWT', 'Zod'] },
+  { icon: 'code', name: { pt: 'Backend e APIs', en: 'Backend & APIs' }, items: ['Node.js', 'Express', 'NestJS', 'Java', 'Spring Boot', 'Python', 'REST', 'JWT', 'Zod'] },
   {
     icon: 'database', name: { pt: 'Banco de dados', en: 'Databases' },
-    items: ['MySQL', 'MongoDB', 'SQLite', 'Flyway', { pt: 'Transações', en: 'Transactions' }, { pt: 'Modelagem relacional', en: 'Relational modeling' }],
+    items: ['MySQL', 'MongoDB', 'SQLite', 'Oracle', 'SQL Server', 'Flyway', { pt: 'Transações', en: 'Transactions' }, { pt: 'Modelagem relacional', en: 'Relational modeling' }],
   },
-  { icon: 'screen', name: { pt: 'Frontend e mobile', en: 'Frontend & mobile' }, items: ['React', 'MUI', 'TypeScript', 'Vue + Ionic', 'React Native + Expo'] },
+  { icon: 'screen', name: { pt: 'Frontend e mobile', en: 'Frontend & mobile' }, items: ['React', 'Next.js', 'MUI', 'TypeScript', 'Vue + Ionic', 'React Native + Expo'] },
   {
     icon: 'check', name: { pt: 'Qualidade', en: 'Quality' },
     items: ['JUnit', 'Vitest', { pt: 'Testes de contrato', en: 'Contract testing' }, 'OpenAPI / Swagger', 'Postman'],
@@ -39,17 +53,17 @@ export const experience = [
     title: { pt: 'Tech Lead e Desenvolvedor Full Stack', en: 'Tech Lead and Full Stack Developer' },
     place: 'SisLab · Fatec Zona Leste',
     text: {
-      pt: 'Liderança técnica e desenvolvimento do backend e do frontend do sistema de reservas da Fatec Zona Leste.',
-      en: "Technical leadership and development of the backend and frontend of Fatec Zona Leste's booking system.",
+      pt: 'Liderança técnica e desenvolvimento do backend e do frontend do sistema de reservas, feito para mais de 20 laboratórios, salas e auditório.',
+      en: 'Technical leadership and development of the backend and frontend of the booking system, built for more than 20 labs, classrooms and an auditorium.',
     },
   },
   {
-    period: 'Jan 2025 – Jun 2026',
+    period: { pt: 'Fev 2025 – Jan 2026', en: 'Feb 2025 – Jan 2026' },
     title: { pt: 'Backend Lead e líder de projeto', en: 'Backend Lead and Project Leader' },
     place: 'SGPI · Fatec Zona Leste',
     text: {
-      pt: 'Arquitetura, modelagem do banco, revisão de código e organização das entregas da equipe.',
-      en: "Architecture, database modeling, code review and planning of the team's deliveries.",
+      pt: 'Liderança de quatro desenvolvedores, com arquitetura, modelagem do banco, revisão de código e sprints em Scrum.',
+      en: 'Led four developers, covering architecture, database modeling, code review and Scrum sprints.',
     },
   },
   {
@@ -57,8 +71,8 @@ export const experience = [
     title: { pt: 'Monitor de Engenharia de Software', en: 'Software Engineering Teaching Assistant' },
     place: 'Fatec Zona Leste',
     text: {
-      pt: 'Apoio a cerca de 10 a 15 alunos em UML, Scrum e levantamento de requisitos.',
-      en: 'Supported around 10 to 15 students with UML, Scrum and requirements gathering.',
+      pt: 'Apoio a cerca de 15 alunos em diagramas UML, Scrum e documentação de requisitos.',
+      en: 'Supported around 15 students with UML diagrams, Scrum and requirements documentation.',
     },
   },
   {
@@ -71,7 +85,7 @@ export const experience = [
     },
   },
   {
-    period: { pt: '2024 – Jun 2027 (previsão)', en: '2024 – Jun 2027 (expected)' },
+    period: { pt: '2024 – Dez 2027 (previsão)', en: '2024 – Dec 2027 (expected)' },
     title: { pt: 'Tecnólogo em Desenvolvimento de Software Multiplataforma', en: 'Associate-level technology degree in Multiplatform Software Development' },
     place: 'Fatec Zona Leste',
     text: null,

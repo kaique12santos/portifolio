@@ -1,6 +1,6 @@
 import { profile, terminal } from '../content/profile.js';
 import { projects } from '../content/projects.js';
-import { numbers, stack, levels, experience } from '../content/sections.js';
+import { numbers, stack, levels, experience, courses } from '../content/sections.js';
 import { lang, pick, t, toggleLanguage, translatePage } from './i18n.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -57,6 +57,8 @@ function renderSections() {
         ${item.text ? `<p class="text-sm muted leading-relaxed mt-3">${tx(item.text)}</p>` : ''}
       </div>
     </li>`);
+
+  $('#courses').innerHTML = html(courses, (course) => `<li><span class="font-medium">${esc(course.name)}</span><br><span class="muted">${esc(course.by)}</span></li>`);
 }
 
 /* Terminal */
@@ -133,54 +135,13 @@ function toast(message) {
   toastTimer = setTimeout(() => el.classList.add('opacity-0'), 5000);
 }
 
-function fieldError(field) {
-  if (!field.value.trim()) return 'form.required';
-  if (field.type === 'email' && !field.validity.valid) return 'form.invalidEmail';
-  return null;
-}
-
-function showFieldError(field, key) {
-  const el = $(`#${field.id}-error`);
-  field.setAttribute('aria-invalid', Boolean(key));
-  el.dataset.error = key ?? '';
-  el.textContent = key ? t(key) : '';
-  el.hidden = !key;
-}
-
-// Etapa 4: trocar por um envio real. Até lá, falha de propósito para nunca fingir sucesso.
-async function sendMessage() {
-  throw new Error('Envio do formulário ainda não configurado');
-}
-
-async function submitForm(event) {
-  event.preventDefault();
-  const form = event.target;
-  const fields = [...form.querySelectorAll('.field')];
-  fields.forEach((field) => showFieldError(field, fieldError(field)));
-  const invalid = fields.find((field) => fieldError(field));
-  if (invalid) return invalid.focus();
-
-  const button = form.querySelector('[type="submit"]');
-  button.disabled = true;
-  button.textContent = t('form.sending');
-  try {
-    await sendMessage(Object.fromEntries(new FormData(form)));
-    form.reset();
-    toast(t('form.success'));
-  } catch {
-    toast(t('form.error'));
-  } finally {
-    button.disabled = false;
-    button.textContent = t('form.send');
-  }
-}
-
 /* Página */
 
 function render() {
   translatePage();
   $('#language').textContent = lang === 'pt' ? 'EN' : 'PT';
-  $$('.field-error').forEach((el) => { if (el.dataset.error) el.textContent = t(el.dataset.error); });
+  const message = encodeURIComponent(t('contact.whatsappMessage'));
+  $$('[data-whatsapp]').forEach((a) => { a.href = `https://wa.me/${profile.whatsapp}?text=${message}`; });
   renderSections();
   renderProjects();
 }
@@ -191,6 +152,7 @@ function setMenu(open) {
 }
 
 $$('[data-link]').forEach((a) => { a.href = profile[a.dataset.link]; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+$$('[data-whatsapp]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
 $$('[data-email]').forEach((a) => { a.href = `mailto:${profile.email}`; a.textContent = profile.email; });
 $$('[data-resume]').forEach((a) => { if (profile.resume) { a.href = profile.resume; a.hidden = false; } });
 $('#year').textContent = new Date().getFullYear();
@@ -228,7 +190,6 @@ $('#project-dialog').addEventListener('close', () => { document.body.style.overf
 $('#copy-email').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(profile.email); toast(t('contact.copied')); } catch { toast(t('contact.copyFailed')); }
 });
-$('#contact-form').addEventListener('submit', submitForm);
 
 render();
 renderTerminal();

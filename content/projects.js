@@ -12,7 +12,7 @@ export const projects = [
     decisions: [
       { pt: 'Reserva, itens e auditoria são gravados na mesma transação. Se uma etapa falha, nada fica pela metade.', en: 'The booking, its items and the audit log are saved in one transaction. If a step fails, nothing is left half done.' },
       { pt: 'Um EventBus separa os avisos por e-mail da reserva. Uma falha no e-mail não cancela a operação.', en: 'An EventBus keeps email notifications separate from booking. A failed email does not cancel the operation.' },
-      { pt: 'Zod valida os dados na entrada, antes das regras de negócio.', en: 'Zod validates incoming data before it reaches the business rules.' },
+      { pt: 'Além da checagem de conflitos, uma chave única no MySQL por laboratório, data e horário ajuda a barrar pedidos feitos ao mesmo tempo.', en: 'Besides the conflict check, a unique key in MySQL on lab, date and time slot helps block requests made at the same time.' },
     ],
   },
   {

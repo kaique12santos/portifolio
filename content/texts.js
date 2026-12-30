@@ -33,12 +33,12 @@ export const texts = {
   'about.eyebrow': { pt: 'Sobre mim', en: 'About me' },
   'about.title': { pt: 'Backend, trabalho em equipe e documentação.', en: 'Backend, teamwork and documentation.' },
   'about.p1': {
-    pt: 'Estudo Desenvolvimento de Software Multiplataforma na Fatec Zona Leste, com formatura prevista para junho de 2027. Meu foco é backend: modelagem de dados, regras de negócio e APIs REST.',
-    en: 'I study Multiplatform Software Development at Fatec Zona Leste and expect to graduate in June 2027. My focus is backend: data modeling, business rules and REST APIs.',
+    pt: 'Estudo Desenvolvimento de Software Multiplataforma na Fatec Zona Leste, com formatura prevista para dezembro de 2027. Meu foco é backend: modelagem de dados, regras de negócio e APIs REST.',
+    en: 'I study Multiplatform Software Development at Fatec Zona Leste and expect to graduate in December 2027. My focus is backend: data modeling, business rules and REST APIs.',
   },
   'about.p2': {
-    pt: 'Comecei liderando o backend do SGPI, sistema que organiza as entregas dos projetos da faculdade. Depois fui monitor de Engenharia de Software e assumi a liderança técnica do SisLab, de reserva de laboratórios.',
-    en: 'I started by leading the backend of SGPI, a system that organizes student project submissions. I then worked as a Software Engineering teaching assistant and became tech lead of SisLab, a lab booking system.',
+    pt: 'Comecei liderando o backend do SGPI, sistema que organiza as entregas dos projetos da faculdade, com uma equipe de quatro desenvolvedores. Depois fui monitor de Engenharia de Software e assumi a liderança técnica do SisLab, de reserva de laboratórios.',
+    en: 'I started by leading the backend of SGPI, a system that organizes student project submissions, with a team of four developers. I then worked as a Software Engineering teaching assistant and became tech lead of SisLab, a lab booking system.',
   },
   'about.p3': {
     pt: 'Gosto de código que outra pessoa consiga entender e manter. Por isso separo responsabilidades, registro decisões e documento as rotas.',
@@ -90,11 +90,23 @@ export const texts = {
   'experience.eyebrow': { pt: 'Trajetória', en: 'Background' },
   'experience.title': { pt: 'Experiência e formação', en: 'Experience and education' },
 
+  'courses.title': { pt: 'Cursos', en: 'Courses' },
+  'languages.title': { pt: 'Idiomas', en: 'Languages' },
+  'languages.text': {
+    pt: 'Português nativo. Inglês intermediário, com leitura e escrita técnicas.',
+    en: 'Native Portuguese. Intermediate English, with technical reading and writing.',
+  },
+
   'contact.eyebrow': { pt: 'Contato', en: 'Contact' },
   'contact.title': { pt: 'Vamos conversar?', en: "Let's talk" },
   'contact.text': {
-    pt: 'Tem uma vaga ou um projeto em backend? Mande uma mensagem.',
-    en: 'Have a backend role or project? Send me a message.',
+    pt: 'Tem uma vaga ou um projeto em backend? Me chame no WhatsApp ou escreva por e-mail.',
+    en: 'Have a backend role or project? Message me on WhatsApp or send an email.',
+  },
+  'contact.whatsapp': { pt: 'Conversar no WhatsApp', en: 'Chat on WhatsApp' },
+  'contact.whatsappMessage': {
+    pt: 'Olá, Kaique! Vi seu portfólio e gostaria de conversar.',
+    en: 'Hi Kaique! I saw your portfolio and would like to talk.',
   },
   'contact.email': { pt: 'E-mail', en: 'Email' },
   'contact.copy': { pt: 'Copiar', en: 'Copy' },
@@ -102,23 +114,6 @@ export const texts = {
   'contact.copyFailed': { pt: 'Não foi possível copiar o e-mail.', en: 'The email could not be copied.' },
   'contact.location': { pt: 'Localização', en: 'Location' },
   'contact.city': { pt: 'São Paulo, Brasil', en: 'São Paulo, Brazil' },
-  'form.name': { pt: 'Nome', en: 'Name' },
-  'form.name.hint': { pt: 'Seu nome', en: 'Your name' },
-  'form.email': { pt: 'E-mail', en: 'Email' },
-  'form.email.hint': { pt: 'voce@empresa.com', en: 'you@company.com' },
-  'form.subject': { pt: 'Assunto', en: 'Subject' },
-  'form.subject.hint': { pt: 'Vaga, projeto ou dúvida', en: 'Role, project or question' },
-  'form.message': { pt: 'Mensagem', en: 'Message' },
-  'form.message.hint': { pt: 'Conte um pouco sobre a vaga ou o projeto', en: 'Tell me about the role or project' },
-  'form.send': { pt: 'Enviar mensagem', en: 'Send message' },
-  'form.sending': { pt: 'Enviando…', en: 'Sending…' },
-  'form.success': { pt: 'Mensagem enviada. Obrigado pelo contato!', en: 'Message sent. Thanks for getting in touch!' },
-  'form.error': {
-    pt: 'Não foi possível enviar. Tente de novo ou escreva para o meu e-mail.',
-    en: 'Your message could not be sent. Try again or email me directly.',
-  },
-  'form.required': { pt: 'Preencha este campo.', en: 'Fill in this field.' },
-  'form.invalidEmail': { pt: 'Digite um e-mail válido.', en: 'Enter a valid email address.' },
 
   'footer.place': { pt: 'São Paulo, Brasil', en: 'São Paulo, Brazil' },
   'footer.top': { pt: 'Topo', en: 'Back to top' },
