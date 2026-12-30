@@ -86,7 +86,7 @@ export const experience = [
   },
   {
     period: { pt: '2024 – Dez 2027 (previsão)', en: '2024 – Dec 2027 (expected)' },
-    title: { pt: 'Tecnólogo em Desenvolvimento de Software Multiplataforma', en: 'Associate-level technology degree in Multiplatform Software Development' },
+    title: { pt: 'Tecnólogo em Desenvolvimento de Software Multiplataforma', en: 'Undergraduate technology degree in Multiplatform Software Development' },
     place: 'Fatec Zona Leste',
     text: null,
   },

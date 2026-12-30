@@ -24,7 +24,7 @@ export const texts = {
   'hero.title': { pt: 'APIs bem estruturadas, do banco à documentação.', en: 'Well-structured APIs, from database to documentation.' },
   'hero.text': {
     pt: 'Sou Kaique Caitano, desenvolvedor backend. Trabalho principalmente com Node.js e MySQL, e também construo com Java e Spring Boot. Liderei o desenvolvimento de dois sistemas institucionais na Fatec Zona Leste.',
-    en: "I'm Kaique Caitano, a backend developer. I work mainly with Node.js and MySQL, and I also build with Java and Spring Boot. I led the development of two institutional systems at Fatec Zona Leste, a public college in São Paulo.",
+    en: "I'm Kaique Caitano, a backend developer. I work mainly with Node.js and MySQL, and I also build with Java and Spring Boot. I led the development of two systems for Fatec Zona Leste, a public college in São Paulo.",
   },
   'hero.projects': { pt: 'Ver projetos', en: 'View projects' },
   'hero.contact': { pt: 'Entrar em contato', en: 'Get in touch' },
@@ -47,13 +47,13 @@ export const texts = {
 
   'stack.eyebrow': { pt: 'Competências técnicas', en: 'Technical skills' },
   'stack.title': { pt: 'Tecnologias e ferramentas', en: 'Technologies and tools' },
-  'stack.levels': { pt: 'Nível de uso', en: 'Level of use' },
+  'stack.levels': { pt: 'Nível de uso', en: 'Experience level' },
 
   'projects.eyebrow': { pt: 'Portfólio técnico', en: 'Technical portfolio' },
   'projects.title': { pt: 'Projetos e arquitetura', en: 'Projects and architecture' },
   'projects.text': {
     pt: 'Sistemas institucionais, APIs e estudos técnicos, com o código aberto para consulta.',
-    en: 'Institutional systems, APIs and technical studies, all with public code.',
+    en: 'Full systems, APIs and technical studies, all with public code.',
   },
   'projects.filter': { pt: 'Filtrar projetos', en: 'Filter projects' },
   'filter.all': { pt: 'Todos', en: 'All' },
@@ -90,7 +90,7 @@ export const texts = {
   'experience.eyebrow': { pt: 'Trajetória', en: 'Background' },
   'experience.title': { pt: 'Experiência e formação', en: 'Experience and education' },
 
-  'courses.title': { pt: 'Cursos', en: 'Courses' },
+  'courses.title': { pt: 'Cursos', en: 'Courses (original titles)' },
   'languages.title': { pt: 'Idiomas', en: 'Languages' },
   'languages.text': {
     pt: 'Português nativo. Inglês intermediário, com leitura e escrita técnicas.',

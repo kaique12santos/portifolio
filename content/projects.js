@@ -21,7 +21,7 @@ export const projects = [
     url: 'https://github.com/kaique12santos/TatooFlow',
     name: { pt: 'TattooFlow: gestão de estúdio de tatuagem', en: 'TattooFlow: tattoo studio management' },
     badge: { pt: 'Java · Equipe', en: 'Java · Team project' },
-    summary: { pt: 'Aplicativo para estúdios de tatuagem, com agenda, clientes, estoque e financeiro. Projeto integrador do 5º semestre.', en: 'App for tattoo studios covering scheduling, clients, inventory and finances. Fifth-semester capstone project.' },
+    summary: { pt: 'Aplicativo para estúdios de tatuagem, com agenda, clientes, estoque e financeiro. Projeto integrador do 5º semestre.', en: 'App for tattoo studios covering scheduling, clients, inventory and finances. Fifth-semester team project.' },
     stack: ['Java 17', 'Spring Boot', 'MySQL', 'Flyway', 'Vue + Ionic', 'TypeScript'],
     flow: [{ pt: 'App Ionic', en: 'Ionic app' }, 'Spring Security + JWT', { pt: 'Módulos por domínio', en: 'Domain modules' }, 'MySQL'],
     decisions: [
