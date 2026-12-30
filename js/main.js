@@ -1,12 +1,11 @@
 import { profile, terminal } from '../content/profile.js';
 import { projects } from '../content/projects.js';
 import { numbers, stack, levels, experience, badges, courses } from '../content/sections.js';
-import { lang, pick, t, toggleLanguage, translatePage } from './i18n.js';
+import { esc, lang, pick, t, toggleLanguage, translatePage, tx } from './i18n.js';
+import { execute, focusShell, renderShell, startShell, unlock } from './terminal.js';
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
-const esc = (value) => String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const tx = (value) => esc(pick(value));
 const html = (list, template) => list.map(template).join('');
 const chips = (items) => html(items, (item) => `<li class="chip">${tx(item)}</li>`);
 
@@ -63,7 +62,7 @@ function renderSections() {
   $('#courses').innerHTML = html(courses, course);
 }
 
-/* Terminal */
+/* Editor e terminal */
 
 // Monta "interface" e "const" em TypeScript a partir dos dados de content/profile.js.
 const typeOf = (value) => (Array.isArray(value) ? 'string[]' : 'string');
@@ -88,9 +87,21 @@ function colorize(line) {
   }).join('');
 }
 
-function renderTerminal() {
+function renderEditor() {
   $$('#routes button').forEach((button) => button.setAttribute('aria-pressed', button.dataset.route === state.route));
-  $('#terminal').innerHTML = html(sourceCode(state.route), (line) => `<span class="code-line"><span>${colorize(line) || ' '}</span></span>`);
+  const shell = state.route === 'terminal';
+  $('#shell').hidden = !shell;
+  $('#editor').hidden = shell;
+  $('#file-icon').classList.toggle('hidden', shell);
+  $('#file-name').textContent = shell ? '>_ bash' : `${state.route === 'profile' ? 'kaique' : state.route}.ts`;
+  if (!shell) $('#terminal').innerHTML = html(sourceCode(state.route), (line) => `<span class="code-line"><span>${colorize(line) || ' '}</span></span>`);
+}
+
+function openRoute(route) {
+  state.route = route;
+  renderEditor();
+  if (route === 'stack' || route === 'projects') unlock('inspector');
+  if (route === 'terminal') focusShell();
 }
 
 /* Projetos */
@@ -139,6 +150,7 @@ function openProject(id) {
   dialog.showModal();
   dialog.scrollTop = 0;
   document.body.style.overflow = 'hidden';
+  unlock('architect');
 }
 
 /* Contato */
@@ -163,7 +175,8 @@ function render() {
     .replace('Node.js', '<strong class="font-semibold text-node-700 dark:text-node-400">Node.js</strong>')
     .replace('TypeScript', '<strong class="font-semibold text-ts-700 dark:text-ts-400">TypeScript</strong>');
   renderSections();
-  renderTerminal();
+  renderEditor();
+  renderShell();
   renderProjects();
 }
 
@@ -181,7 +194,8 @@ $$('[data-whatsapp]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener no
 $$('[data-email]').forEach((a) => { a.href = `mailto:${profile.email}`; a.textContent = profile.email; });
 $$('[data-resume]').forEach((a) => { if (profile.resume) { a.href = profile.resume; a.hidden = false; } });
 $('#year').textContent = new Date().getFullYear();
-$('#routes').innerHTML = html(Object.keys(terminal), (route) => `<button type="button" class="route" data-route="${route}"><span class="text-node-400">GET</span> /${route}</button>`);
+$('#routes').innerHTML = html(Object.keys(terminal), (route) => `<button type="button" class="route" data-route="${route}"><span class="text-node-400">GET</span> /${route}</button>`)
+  + '<button type="button" class="route" data-route="terminal"><span class="text-ts-400">&gt;_</span> terminal</button>';
 
 $('#language').addEventListener('click', () => { toggleLanguage(); render(); });
 $('#theme').addEventListener('click', () => {
@@ -195,8 +209,10 @@ document.addEventListener('keydown', (e) => {
 });
 $('#routes').addEventListener('click', (e) => {
   const button = e.target.closest('[data-route]');
-  if (button) { state.route = button.dataset.route; renderTerminal(); }
+  if (button) openRoute(button.dataset.route);
 });
+$('#open-shell').addEventListener('click', () => openRoute('terminal'));
+$('#xp').addEventListener('click', () => { openRoute('terminal'); execute('quests'); });
 $('#filters').addEventListener('click', (e) => {
   const button = e.target.closest('[data-filter]');
   if (!button) return;
@@ -213,7 +229,8 @@ $('#project-dialog').addEventListener('click', (e) => {
 });
 $('#project-dialog').addEventListener('close', () => { document.body.style.overflow = ''; });
 $('#copy-email').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(profile.email); toast(t('contact.copied')); } catch { toast(t('contact.copyFailed')); }
+  try { await navigator.clipboard.writeText(profile.email); unlock('recruiter'); toast(t('contact.copied')); } catch { toast(t('contact.copyFailed')); }
 });
 
+startShell(toast);
 render();

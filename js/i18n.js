@@ -12,6 +12,10 @@ export let lang = saved === 'pt' || saved === 'en' ? saved : navigator.language.
 export const pick = (value) => (typeof value === 'object' && value !== null ? value[lang] : value);
 export const t = (key) => pick(texts[key]);
 
+// Para montar HTML com segurança.
+export const esc = (value) => String(value).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const tx = (value) => esc(pick(value));
+
 export function translatePage() {
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   document.title = t('meta.title');

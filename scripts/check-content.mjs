@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { texts } from '../content/texts.js';
 import * as sections from '../content/sections.js';
 import { projects } from '../content/projects.js';
+import * as shell from '../content/shell.js';
 
 const errors = [];
 const walk = (value, path) => {
@@ -16,13 +17,15 @@ const walk = (value, path) => {
 walk(texts, 'texts');
 walk({ ...sections }, 'sections');
 walk(projects, 'projects');
+walk({ ...shell }, 'shell');
+for (const { name } of shell.tests) if (!projects.some((p) => p.id === name)) errors.push(`shell.tests: ${name} não existe em projects.js`);
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const page = read('index.html');
-const script = read('js/main.js') + read('js/i18n.js');
+const script = read('js/main.js') + read('js/terminal.js') + read('js/i18n.js');
 const used = new Set([
   ...[...page.matchAll(/data-t(?:-label|-placeholder)?="([^"]+)"/g)].map((m) => m[1]),
-  ...[...script.matchAll(/'((?:meta|nav|hero|terminal|projects|filter|modal|contact|form)\.[\w.]+)'/g)].map((m) => m[1]),
+  ...[...script.matchAll(/'((?:meta|nav|hero|shell|projects|filter|modal|contact)\.[\w.]+)'/g)].map((m) => m[1]),
   ...['all', ...new Set(projects.map((p) => p.category))].map((id) => `filter.${id}`),
 ]);
 for (const key of used) if (!texts[key]) errors.push(`${key}: usada na página, mas não existe em texts.js`);

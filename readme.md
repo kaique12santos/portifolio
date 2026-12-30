@@ -13,6 +13,7 @@ Meu portfólio como desenvolvedor backend, em português e inglês: projetos com
 - **HTML e JavaScript puros**, sem framework, com módulos nativos do navegador.
 - **Tailwind CSS compilado.** O CSS pronto fica no repositório, então o site não precisa de build para ser publicado.
 - **Conteúdo separado do visual.** Cada texto tem PT e EN lado a lado, e um script avisa se faltar uma tradução.
+- **Terminal simulado no topo**, com comandos, histórico, missões e XP. Os `cat` usam os mesmos dados dos projetos.
 - **Idioma e tema lembrados.** Na primeira visita, o idioma segue o do navegador.
 - **Uso por teclado**, textos alternativos e respeito à opção de reduzir animações.
 
@@ -20,7 +21,7 @@ Meu portfólio como desenvolvedor backend, em português e inglês: projetos com
 
 ```text
 content/      textos, projetos, seções e dados de contato
-js/           idioma (i18n.js) e montagem da página (main.js)
+js/           idioma (i18n.js), terminal (terminal.js) e montagem da página (main.js)
 styles/       input.css (para editar) e site.css (gerado)
 scripts/      verificação do conteúdo e modelo da imagem de prévia
 images/       ícones e imagem de prévia
@@ -46,8 +47,9 @@ Depois, abra a pasta com um servidor local, como a extensão **Live Server** do 
 | Textos | `content/texts.js` | `npm run check` |
 | Projetos | `content/projects.js` | `npm run check` |
 | Números, stack, trajetória e cursos | `content/sections.js` | `npm run check` |
+| Comandos e missões do terminal | `content/shell.js` | `npm run check` |
 | Contato e currículo | `content/profile.js` | |
-| Visual | `index.html`, `js/main.js` ou `styles/input.css` | `npm run css` |
+| Visual | `index.html`, `js/` ou `styles/input.css` | `npm run css` |
 
 Durante mudanças no visual, `npm run css:watch` atualiza o CSS a cada alteração.
 

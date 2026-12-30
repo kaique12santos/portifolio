@@ -2,6 +2,7 @@
 @import "tailwindcss" source(none);
 @source "../index.html";
 @source "../js/main.js";
+@source "../js/terminal.js";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -73,6 +74,9 @@
   .code { counter-reset: line; }
   .code-line { @apply grid grid-cols-[2.25rem_1fr]; counter-increment: line; }
   .code-line::before { content: counter(line) / ""; @apply text-slate-500 text-right pr-4 select-none; }
+
+  .shell-link { @apply py-0.5 text-left text-ts-400 underline decoration-ts-400/40 underline-offset-2 hover:decoration-ts-400; }
+  .shell-key { @apply px-2.5 min-h-9 rounded-md text-xs font-mono bg-slate-800 border border-slate-700 text-slate-200 hover:text-node-400 hover:border-node-500/50 transition-colors; }
 
   .route { @apply px-2.5 min-h-10 text-xs font-mono text-slate-400 border-b-2 border-transparent hover:text-slate-200 transition-colors whitespace-nowrap; }
   .route[aria-pressed="true"] { @apply bg-node-500/10 text-slate-100 border-node-500; }
