@@ -1,708 +1,242 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-BR" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfólio</title>
-  <meta property="og:title" content="Kaique Dev - Portfólio de Desenvolvedor" />
-  <meta property="og:description"
-    content="Arquiteto de sistemas focado em APIs robustas, arquiteturas escaláveis e experiências de usuário fluidas." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://kaiquecaitanodev.vercel.app/" />
-
-  <meta property="og:image" content="https://kaiquecaitanodev.vercel.app/images/print_page.png" />
-  <link rel="shortcut icon" type="image/x-icon" href="/images/favecon-1.webp">
-
-  <!-- PRECONNECT APENAS PARA AS FONTES DE TEXTO -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaique Caitano | Desenvolvedor Backend</title>
+  <meta name="description" content="Desenvolvedor backend em São Paulo. APIs REST com Node.js, Java e SQL, projetos com testes e um artigo publicado.">
+  <script>
+    // Aplica o tema salvo antes de desenhar a página, para não piscar.
+    try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark'); } catch {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <!-- FONTES DE TEXTO (Cinzel, IM Fell, etc.) -->
-  <link rel="preload" as="style"
-    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&display=swap" />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&display=swap"
-    media="print" onload="this.media='all'" />
-
-  <!-- FALLBACK SEGURO -->
-  <noscript>
-    <link rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&display=swap" />
-  </noscript>
-
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/styles/site.css">
+  <script type="module" src="/js/main.js"></script>
 </head>
+<!-- Os textos ficam em content/. Aqui, o atributo data-t indica onde cada um entra. -->
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased overflow-x-clip">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-emerald-700 focus:text-white" data-t="nav.skip"></a>
 
-<body>
-
-  <nav>
-    <a href="#hero" class="nav-sigil">K·A·I·Q·U·E</a>
-    <ul class="nav-links">
-      <li><a href="#about" data-key="nav-about">Pergaminho</a></li>
-      <li><a href="#projects" data-key="nav-projects">Quests</a></li>
-      <li><a href="#codices" data-key="nav-codices">Códices</a></li>
-      <li><a href="#skills" data-key="nav-skills">Habilidades</a></li>
-      <li><a href="#journey" data-key="nav-journey">Jornada</a></li>
-      <li><a href="#contact" data-key="nav-contact">Invocar</a></li>
-    </ul>
-    <div class="nav-controls">
-      <button id="toggle-mode" class="control-btn" title="Alternar Modo de Leitura">
-        <img src="/images/auto_stories_24.svg" alt="Ícone de Modo de Leitura" class="mode-icon-light" id="mode-icon"
-          loading="lazy">
-        <!-- <span class="material-symbols-outlined" id="mode-icon">auto_stories</span> -->
-      </button>
-      <button id="toggle-lang" class="control-btn" title="Change Language">PT / EN</button>
-    </div>
-  </nav>
-
-  <section id="hero">
-    <div class="hero-bg"></div>
-
-    <div class="hero-frame">
-      <div class="hero-ornament">
-        <img src="/images/swords_24.svg" alt="Ícone de Espadas" class="swords_dourado" loading="lazy">
-        <!-- <span class="material-symbols-outlined">swords</span> -->
-      </div>
-      <p class="hero-subtitle-top" data-key="hero-subtitle">- Portfólio de Desenvolvedor -</p>
-      <h1 class="hero-title">Kaique <span>Dev</span></h1>
-      <div class="hero-rule"></div>
-      <p class="hero-class">Backend &nbsp;·&nbsp; Full Stack &nbsp;·&nbsp; DSM · Fatec ZL</p>
-      <p class="hero-bio" data-key="hero-bio">
-        Arquiteto de sistemas e forjador de interfaces. Especializado em construir
-        APIs robustas, experiências de usuário refinadas e software institucional
-        que resiste ao teste do tempo - e ao teste do usuário.
-      </p>
-      <div class="hero-stats">
-        <div class="stat-box">
-          <span class="stat-value">5°</span>
-          <span class="stat-label" data-key="stat-semestre">Semestre</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value">5+</span>
-          <span class="stat-label" data-key="stat-projetos">Projetos</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value">Node</span>
-          <span class="stat-label" data-key="stat-classe">Classe</span>
-        </div>
-        <div class="stat-box">
-          <span class="stat-value">⬆</span>
-          <span class="stat-label" data-key="stat-nivel">Nível JR</span>
-        </div>
-      </div>
-      <div class="hero-cta">
-        <a href="#projects" class="btn-primary" data-key="hero-btn-primary">Ver Quests</a>
-        <a href="#contact" class="btn-outline" data-key="hero-btn-outline">Invocar Contato</a>
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800/80">
+    <div class="wrap flex items-center justify-between h-16 gap-3">
+      <a href="#home" class="flex items-center gap-2 font-mono font-semibold text-lg tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-700 dark:text-emerald-400" aria-hidden="true">&gt;_</span>
+        <span>kaique<span class="text-emerald-700 dark:text-emerald-400">.dev</span></span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium muted" data-t-label="nav.label">
+        <a href="#about" class="nav-link" data-t="nav.about"></a>
+        <a href="#stack" class="nav-link" data-t="nav.stack"></a>
+        <a href="#projects" class="nav-link" data-t="nav.projects"></a>
+        <a href="#research" class="nav-link" data-t="nav.research"></a>
+        <a href="#experience" class="nav-link" data-t="nav.experience"></a>
+        <a href="#contact" class="nav-link" data-t="nav.contact"></a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="language" type="button" class="icon-btn text-xs font-mono font-semibold" data-t-label="nav.language"></button>
+        <button id="theme" type="button" class="icon-btn" data-t-label="nav.theme">
+          <svg class="w-4 h-4 hidden dark:block" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          <svg class="w-4 h-4 dark:hidden" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <a data-resume hidden download class="btn btn-main px-4 py-2.5 max-sm:hidden" data-t="nav.resume"></a>
+        <button id="menu-button" type="button" class="icon-btn lg:hidden" aria-expanded="false" aria-controls="menu" data-t-label="nav.menu">
+          <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </div>
     </div>
-  </section>
+    <nav id="menu" hidden class="lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 max-h-[calc(100dvh-4rem)] overflow-y-auto" data-t-label="nav.label">
+      <a href="#about" class="menu-link" data-t="nav.about"></a>
+      <a href="#stack" class="menu-link" data-t="nav.stack"></a>
+      <a href="#projects" class="menu-link" data-t="nav.projects"></a>
+      <a href="#research" class="menu-link" data-t="nav.research"></a>
+      <a href="#experience" class="menu-link" data-t="nav.experience"></a>
+      <a href="#contact" class="menu-link" data-t="nav.contact"></a>
+      <a data-resume hidden download class="btn btn-main w-full mt-2" data-t="nav.resume"></a>
+    </nav>
+  </header>
 
-  <section id="about">
-    <div class="section-header reveal">
-      <span class="section-eyebrow" data-key="about-eyebrow">Ficha do Personagem</span>
-      <h2 class="section-title" data-key="about-title">O Pergaminho do Aventureiro</h2>
-      <div class="section-divider">
-        <div class="divider-diamond"></div>
-      </div>
-    </div>
+  <main id="main" class="pt-16">
+    <noscript>
+      <p class="wrap py-10">Kaique Caitano, desenvolvedor backend. Esta página usa JavaScript. Contato: kaiquecaitano334@gmail.com · <a class="underline" href="https://github.com/kaique12santos">GitHub</a> · <a class="underline" href="https://www.linkedin.com/in/kaiquecaitanodev">LinkedIn</a></p>
+    </noscript>
 
-    <div class="about-inner">
-      <div class="character-sheet reveal">
-        <p class="sheet-title" data-key="sheet-title">- Ficha -</p>
-        <div class="sheet-avatar">
-          <span class="avatar-placeholder">K</span>
-          <div class="quest-banner-overlay">
-            <img src="/images/perfil(2)-1000.webp"
-              srcset="/images/perfil(2)-400.webp 400w, /images/perfil(2)-800.webp 800w, /images/perfil(2)-1000.webp 1000w"
-              sizes="(max-width: 700px) 100vw, 33vw" alt="Foto de perfil de Kaique" class="avatar-image" loading="lazy">
-          </div>
-          <span class="avatar-label" data-key="sheet-status">Buscando Novas Quests</span>
-        </div>
-        <div class="sheet-attrs">
-          <div class="attr-row">
-            <span class="attr-name" data-key="attr-name-label">Nome</span>
-            <span class="attr-val">Kaique</span>
-          </div>
-          <div class="attr-row">
-            <span class="attr-name" data-key="attr-class-label">Classe</span>
-            <span class="attr-val">Backend Dev</span>
-          </div>
-          <div class="attr-row">
-            <span class="attr-name" data-key="attr-guild-label">Guilda</span>
-            <span class="attr-val">Fatec ZL</span>
-          </div>
-          <div class="attr-row">
-            <span class="attr-name" data-key="attr-loc-label">Localidade</span>
-            <span class="attr-val">São Paulo, BR</span>
-          </div>
-          <div class="attr-row">
-            <span class="attr-name" data-key="attr-weapon-label">Arma Principal</span>
-            <span class="attr-val">Node.js + SQL</span>
-          </div>
-          <div class="attr-row">
-            <span class="attr-name" data-key="attr-status-label">Status</span>
-            <span class="attr-val" style="color:#8bc34a" data-key="attr-status-val">🟢 Disponível</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-text reveal reveal-delay-2">
-        <h3 data-key="about-title">Sobre o Aventureiro</h3>
-        <p data-key="about-p1">
-          Mago Estudante de Desenvolvimento de Software Multiplataforma na Fatec Zona Leste, focado em arquitetura
-          backend, design de APIs RESTful e em forjar experiências de usuário que equilibram funcionalidade e estética.
-        </p>
-        <p data-key="about-p2">
-          Minha jornada de missões é marcada pela evolução técnica e liderança. Iniciei coordenando a equipe e o backend
-          do <strong>SGPI</strong> (Gestão de Projetos Integradores). Essa base me permitiu atuar como <strong>Monitor
-            de Engenharia de Software</strong>, guiando outros estudantes em metodologias ágeis e modelagem de sistemas.
-          Hoje, combino essa bagagem de código e mentoria atuando como Tech Lead e Líder de Projeto no
-          <strong>SisLab</strong> (sistema de reservas de laboratórios).
-        </p>
-        <p data-key="about-p3">
-          Minha filosofia: código limpo é como um pergaminho bem escrito, ele conta uma história. Cada endpoint, cada
-          componente e cada migração de banco deve fazer sentido por si só.
-        </p>
-
-        <div class="skill-bars">
-          <div class="skill-row">
-            <div class="skill-meta">
-              <span class="skill-name">Node.js / Express</span>
-              <span class="skill-level" data-key="lvl-master">Mestre</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="85%"></div>
-            </div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-meta">
-              <span class="skill-name">React / MUI</span>
-              <span class="skill-level" data-key="lvl-advanced">Avançado</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="75%"></div>
-            </div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-meta">
-              <span class="skill-name">SQL / MySQL</span>
-              <span class="skill-level" data-key="lvl-advanced">Avançado</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="80%"></div>
-            </div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-meta">
-              <span class="skill-name">React Native / Mobile</span>
-              <span class="skill-level" data-key="lvl-mid">Intermediário</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="55%"></div>
-            </div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-meta">
-              <span class="skill-name">UI/UX Design</span>
-              <span class="skill-level" data-key="lvl-mid">Intermediário</span>
-            </div>
-            <div class="skill-bar-track">
-              <div class="skill-bar-fill" data-width="60%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="section-header reveal">
-      <span class="section-eyebrow" data-key="projects-eyebrow">Missões Concluídas &amp; Em Curso</span>
-      <h2 class="section-title" data-key="projects-title">O Livro de Quests</h2>
-      <div class="section-divider">
-        <div class="divider-diamond"></div>
-      </div>
-    </div>
-
-    <div class="projects-grid">
-
-      <div class="quest-card reveal">
-        <div class="quest-banner">
-          <img src="/images/sisLab-911-1000.webp"
-            srcset="/images/sisLab-911-400.webp 400w, /images/sisLab-911-800.webp 800w, /images/sisLab-911-1000.webp 1000w"
-            sizes="(max-width: 700px) 100vw, 33vw" alt="SisLab" class="avatar-image" loading="lazy">
-          <span class="quest-badge badge-main" data-key="badge-1">Principal</span>
-          <div class="quest-banner-overlay"></div>
-        </div>
-        <div class="quest-body">
-          <p class="quest-rank" data-key="rank-1">O Guardião dos Laboratórios</p>
-          <h3 class="quest-name" data-key="project-name-1">SisLab - Sistema de Reserva de Laboratórios</h3>
-          <p class="quest-desc" data-key="project-desc-1">
-            Sistema institucional para gestão de reservas de laboratórios na Fatec ZL.
-            Arquitetura Controller → Service → Repository, JWT Auth, auditoria com
-            EventBus e rollback transacional para conflitos.
+    <section id="home" class="relative py-16 lg:py-28 overflow-hidden">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-emerald-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+      <div class="wrap relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 min-w-0 space-y-6">
+          <p class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-medium">
+            <span class="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <span data-t="hero.badge"></span>
           </p>
-          <div class="quest-tags">
-            <span class="tag">Node.js</span>
-            <span class="tag">Express</span>
-            <span class="tag">React</span>
-            <span class="tag">MUI</span>
-            <span class="tag">MySQL</span>
-            <span class="tag">GitHub</span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] text-balance" data-t="hero.title"></h1>
+          <p class="text-base sm:text-lg muted leading-relaxed max-w-2xl" data-t="hero.text"></p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#projects" class="btn btn-main" data-t="hero.projects"></a>
+            <a href="#contact" class="btn btn-plain" data-t="hero.contact"></a>
           </div>
-          <div class="quest-footer">
-            <a href="https://github.com/kaique12santos/Sistema_de_reservas_de_laboratorios" class="quest-link"
-              target="_blank">
-              <img src="/images/swords_24.svg" alt="Icone de Espadas" loading="lazy">
-              <!-- <span class="material-symbols-outlined">swords</span> -->
-              GitHub
-            </a>
+          <div class="flex flex-wrap items-center gap-3 pt-4">
+            <a data-link="github" class="icon-btn" aria-label="GitHub"><svg class="w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg></a>
+            <a data-link="linkedin" class="icon-btn" aria-label="LinkedIn"><svg class="w-5 h-5" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg></a>
+            <a data-email class="icon-btn px-3.5 text-xs font-mono"></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 min-w-0 rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden text-slate-200">
+          <div class="flex items-center justify-between px-4 py-3 bg-slate-950/80 border-b border-slate-800">
+            <div class="flex items-center gap-2" aria-hidden="true">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <span class="text-xs font-mono text-slate-400" data-t="terminal.demo"></span>
+          </div>
+          <div id="routes" class="flex flex-wrap items-center gap-1.5 px-4 py-2.5 border-b border-slate-800/80"></div>
+          <pre id="terminal" tabindex="0" class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed whitespace-pre-wrap break-words min-h-[340px]" aria-live="polite"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="band py-16">
+      <div class="wrap">
+        <dl id="numbers" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12"></dl>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-4">
+            <p class="eyebrow" data-t="about.eyebrow"></p>
+            <h2 class="text-2xl sm:text-3xl font-bold mt-2" data-t="about.title"></h2>
+          </div>
+          <div class="lg:col-span-8 space-y-4 muted leading-relaxed">
+            <p data-t="about.p1"></p>
+            <p data-t="about.p2"></p>
+            <p data-t="about.p3"></p>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="quest-card reveal reveal-delay-1">
-        <div class="quest-banner">
-          <img src="/images/sgpi_icon-1000.webp"
-            srcset="/images/sgpi_icon-400.webp 400w, /images/sgpi_icon-800.webp 800w, /images/sgpi_icon-1000.webp 1000w"
-            sizes="(max-width: 700px) 100vw, 33vw" alt="SGPI" class="avatar-image" loading="lazy">
-          <div class="quest-banner-overlay"></div>
-          
-          <span class="quest-badge badge-done" data-key="badge-2">Concluída</span>
+    <section id="stack" class="py-20">
+      <div class="wrap">
+        <div class="mb-10">
+          <p class="eyebrow" data-t="stack.eyebrow"></p>
+          <h2 class="text-3xl font-bold mt-2" data-t="stack.title"></h2>
         </div>
-        <div class="quest-body">
-          <p class="quest-rank" data-key="rank-2">O Grimório da Guilda 2.0 (GED)</p>
-          <h3 class="quest-name" data-key="project-name-2">SGPI - Sistema de Gestão de Projetos Integradores</h3>
-          <p class="quest-desc" data-key="project-desc-2">
-            Plataforma de gerenciamento para projetos integradores acadêmicos.
-            Liderança técnica no backend e coordenação de equipe como Project Leader.
-          </p>
-          <div class="quest-tags">
-            <span class="tag">Backend</span>
-            <span class="tag">REST API</span>
-            <span class="tag">Gestão Ágil</span>
-            <span class="tag">Clean Architecture</span>
-            <span class="tag">Escalabilidade</span>
-            <span class="tag">Testes Unitários</span>
-            <span class="tag">MySQL</span>
-          </div>
-          <div class="quest-footer">
-            <a href="https://github.com/kaique12santos/sgpi2.0" class="quest-link" target="_blank">
-              <img src="/images/swords_24.svg" alt="Icone de Espadas" loading="lazy">
-              <!-- <span class="material-symbols-outlined">swords</span>  -->
-              GitHub
-            </a>
-          </div>
+        <div id="stack-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"></div>
+        <div class="card p-6 sm:p-8">
+          <h3 class="font-bold text-lg mb-5" data-t="stack.levels"></h3>
+          <div id="levels" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
         </div>
       </div>
+    </section>
 
-      <div class="quest-card reveal reveal-delay-2">
-        <div class="quest-banner">
-          <img src="/images/API_notifica_icon-1000.webp"
-            srcset="/images/API_notifica_icon-400.webp 400w, /images/API_notifica_icon-800.webp 800w, /images/API_notifica_icon-1000.webp 1000w"
-            sizes="(max-width: 700px) 100vw, 33vw" alt="API Notificação" class="avatar-image" loading="lazy">
-          <div class="quest-banner-overlay"></div>
-          <span class="quest-badge badge-done" data-key="badge-3">Concluída</span>
+    <section id="projects" class="band py-20">
+      <div class="wrap">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+          <p class="eyebrow" data-t="projects.eyebrow"></p>
+          <h2 class="text-3xl font-bold mt-2" data-t="projects.title"></h2>
+          <p class="muted mt-2 max-w-2xl" data-t="projects.text"></p>
+          </div>
+          <div id="filters" role="group" class="flex flex-wrap gap-2" data-t-label="projects.filter"></div>
         </div>
-        <div class="quest-body">
-          <p class="quest-rank" data-key="rank-3">A Rede de Energia Arcana</p>
-          <h3 class="quest-name" data-key="project-name-3">API de Eventos e Notificações</h3>
-          <p class="quest-desc" data-key="project-desc-3">
-            Backend para processamento de eventos assíncronos e notificações.
-            Aplicação rigorosa de Programação Orientada a Objetos (POO) e
-            Padrões de Projeto (com Observer) para criar um system desacoplado,
-            extensível e robusto.
-          </p>
-          <div class="quest-tags">
-            <span class="tag">Node.js</span>
-            <span class="tag">Express</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">POO</span>
-            <span class="tag">Padrões de Projeto</span>
-          </div>
-          <div class="quest-footer">
-            <a href="https://github.com/kaique12santos/API_Eventos_Notificacoes" target="_blank" class="quest-link">
-              <img src="/images/swords_24.svg" alt="Icone de Espadas" loading="lazy">
-              <!-- <span class="material-symbols-outlined">swords</span>  -->
-              GitHub
-            </a>
-          </div>
+        <div id="project-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <section id="research" class="py-20">
+      <div class="wrap">
+        <div class="mb-10">
+          <p class="eyebrow" data-t="research.eyebrow"></p>
+          <h2 class="text-3xl font-bold mt-2" data-t="research.title"></h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <article class="card lg:col-span-7 p-6 sm:p-8 flex flex-col items-start">
+            <span class="badge" data-t="paper.badge"></span>
+            <h3 class="text-xl font-bold mt-4" data-t="paper.title"></h3>
+            <p class="text-sm muted mt-3 leading-relaxed" data-t="paper.text"></p>
+            <p class="text-sm muted mt-3 mb-6" data-t="paper.authors"></p>
+            <a data-link="paper" class="btn btn-main mt-auto px-4 py-3" data-t="paper.link"></a>
+          </article>
+          <article class="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-start">
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20" data-t="next.badge"></span>
+            <h3 class="text-xl font-bold mt-4" data-t="next.title"></h3>
+            <p class="text-sm muted mt-3 mb-6 leading-relaxed" data-t="next.text"></p>
+            <a data-link="aiNotes" class="btn btn-plain mt-auto px-4 py-3" data-t="next.link"></a>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="quest-card reveal reveal-delay-1">
-        <div class="quest-banner">
-          <img src="/images/API_tasks_icon-1000.webp"
-            srcset="/images/API_tasks_icon-400.webp 400w, /images/API_tasks_icon-800.webp 800w, /images/API_tasks_icon-1000.webp 1000w"
-            sizes="(max-width: 700px) 100vw, 33vw" alt="API Tasks" class="avatar-image" loading="lazy">
-          <div class="quest-banner-overlay"></div>
-          <span class="quest-badge badge-done" data-key="badge-4">Concluída</span>
+    <section id="experience" class="band py-20">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <p class="eyebrow" data-t="experience.eyebrow"></p>
+          <h2 class="text-3xl font-bold mt-2" data-t="experience.title"></h2>
         </div>
-        <div class="quest-body">
-          <p class="quest-rank" data-key="rank-4">O Forjador de Runas Sólidas</p>
-          <h3 class="quest-name" data-key="project-name-4">API de Tarefas</h3>
-          <p class="quest-desc" data-key="project-desc-4">
-            API RESTful para gestão de tarefas e avaliações.
-            Desenvolvida sob a filosofia Clean Code,
-            aplicando os princípios SOLID para garantir código robusto,
-            testável e de fácil manutenção, com cobertura de testes unitários (TDD).
-          </p>
-          <div class="quest-tags">
-            <span class="tag">Node.js</span>
-            <span class="tag">Express</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">Clean Code</span>
-            <span class="tag">SOLID</span>
-          </div>
-          <div class="quest-footer">
-            <a href="https://github.com/kaique12santos/node-tasks-reviews-api" target="_blank" class="quest-link">
-              <img src="/images/swords_24.svg" alt="Icone de Espadas" loading="lazy">
-              <!-- <span class="material-symbols-outlined">swords</span>  -->
-              GitHub
-            </a>
-          </div>
-        </div>
+        <ol id="experience-list" class="border-l-2 border-slate-200 dark:border-slate-800 ml-2 space-y-8"></ol>
       </div>
+    </section>
 
-      <div class="quest-card reveal reveal-delay-1">
-        <div class="quest-banner">
-          <img src="/images/IA-LAB-Icon-1000.webp"
-            srcset="/images/IA-LAB-Icon-400.webp 400w, /images/IA-LAB-Icon-800.webp 800w, /images/IA-LAB-Icon-1000.webp 1000w"
-            sizes="(max-width: 700px) 100vw, 33vw" alt="IA LAB" class="avatar-image" loading="lazy">
-          <div class="quest-banner-overlay"></div>
-          <span class="quest-badge badge-side" data-key="badge-6">Em Curso</span>
-        </div>
-        <div class="quest-body">
-          <p class="quest-rank" data-key="rank-6">Livro de Feitiços</p>
-          <h3 class="quest-name" data-key="project-name-6">Laboratório de Estudos de IA</h3>
-          <p class="quest-desc" data-key="project-desc-6">
-            Repositório dedicado para estudos de Inteligência Artificial,
-             LLMs, Agentes Autônomos, engenharia de prompts e
-            arquitetura de software focada em IA.
-          </p>
-          <div class="quest-tags">
-            <span class="tag">IA</span>
-            <span class="tag">LLMs</span>
-            <span class="tag">Agentes Autônomos</span>
-            <span class="tag">Engenharia de Prompts</span>
-            <span class="tag">RAG</span>
-            <span class="tag">Automações</span>
+    <section id="contact" class="py-20">
+      <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 min-w-0 space-y-6">
+          <div>
+          <p class="eyebrow" data-t="contact.eyebrow"></p>
+          <h2 class="text-3xl font-bold mt-2" data-t="contact.title"></h2>
+          <p class="muted mt-3" data-t="contact.text"></p>
           </div>
-          <div class="quest-footer">
-            <a href="https://github.com/kaique12santos/IA-LAB" target="_blank" class="quest-link">
-              <img src="/images/swords_24.svg" alt="Icone de Espadas" loading="lazy">
-              <!-- <span class="material-symbols-outlined">swords</span>  -->
-              GitHub
-            </a>
+          <div class="card p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-xs muted" data-t="contact.email"></p>
+              <a data-email class="text-sm font-mono font-medium break-all hover:underline"></a>
+            </div>
+            <button id="copy-email" type="button" class="icon-btn shrink-0 text-xs font-medium" data-t="contact.copy"></button>
+          </div>
+          <div class="card p-4">
+            <p class="text-xs muted" data-t="contact.location"></p>
+            <p class="text-sm font-medium" data-t="contact.city"></p>
           </div>
         </div>
+        <form id="contact-form" novalidate class="card lg:col-span-7 p-6 sm:p-8 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-sm font-medium mb-1.5" data-t="form.name"></label>
+                <input id="name" name="name" type="text" required autocomplete="name" class="field" data-t-placeholder="form.name.hint" aria-describedby="name-error">
+                <p id="name-error" class="field-error" hidden></p>
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium mb-1.5" data-t="form.email"></label>
+                <input id="email" name="email" type="email" required autocomplete="email" class="field" data-t-placeholder="form.email.hint" aria-describedby="email-error">
+                <p id="email-error" class="field-error" hidden></p>
+              </div>
+          </div>
+              <div>
+                <label for="subject" class="block text-sm font-medium mb-1.5" data-t="form.subject"></label>
+                <input id="subject" name="subject" type="text" required class="field" data-t-placeholder="form.subject.hint" aria-describedby="subject-error">
+                <p id="subject-error" class="field-error" hidden></p>
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium mb-1.5" data-t="form.message"></label>
+                <textarea id="message" name="message" rows="5" required class="field" data-t-placeholder="form.message.hint" aria-describedby="message-error"></textarea>
+                <p id="message-error" class="field-error" hidden></p>
+              </div>
+          <button type="submit" class="btn btn-main w-full disabled:opacity-60" data-t="form.send"></button>
+        </form>
       </div>
+    </section>
+  </main>
 
-      <div class="quest-card reveal reveal-delay-2 quest-card-future">
-        <div class="quest-banner">
-          <img src="/images/proxima_quest_icon-1000.webp"
-            srcset="/images/proxima_quest_icon-400.webp 400w, /images/proxima_quest_icon-800.webp 800w, /images/proxima_quest_icon-1000.webp 1000w"
-            sizes="(max-width: 700px) 100vw, 33vw" alt="Trilha Mística para Próxima Quest" class="quest-img-future"
-            loading="lazy">
-          <div class="quest-banner-overlay"></div>
-          <span class="quest-badge badge-future" data-key="badge-future">⏳ Em Breve</span>
-        </div>
-
-
-        <div class="quest-body">
-          <p class="quest-rank" data-key="rank-5">Planejando a próxima Quest</p>
-          <h3 class="quest-name" data-key="future-title">A Jornada Continua</h3>
-          <p class="quest-desc" data-key="future-desc">
-            Este espaço está reservado para a próxima quest que forjaremos juntos.
-            O próximo grimório de código, o próximo feitiço de interface.
-          </p>
-          <div class="quest-footer">
-            <a href="#contact" class="quest-link">
-              <span class="quest-link-icon">✉</span> <span data-key="future-btn">Mande sua Quest</span>
-            </a>
-          </div>
-        </div>
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-sm muted">
+    <div class="wrap flex flex-wrap items-center justify-between gap-4">
+      <p>&copy; <span id="year"></span> Kaique Caitano. <span data-t="footer.place"></span></p>
+      <div class="flex items-center gap-6">
+        <a data-link="github" class="nav-link">GitHub</a>
+        <a data-link="linkedin" class="nav-link">LinkedIn</a>
+        <a href="#home" class="nav-link" data-t="footer.top"></a>
       </div>
     </div>
-  </section>
-  <section id="codices">
-    <div class="section-header reveal">
-      <span class="section-eyebrow" data-key="codices-eyebrow">Pesquisa & Academia</span>
-      <h2 class="section-title" data-key="codices-title">Códices de Conhecimento</h2>
-      <div class="section-divider">
-        <div class="divider-diamond"></div>
-      </div>
-    </div>
-
-    <div class="codices-list">
-      <!-- Códice 1: Artigo Publicado -->
-      <article class="codex-item reveal">
-        <div class="codex-seal">
-          <!-- Ícone para representar o artigo (pode ser um pergaminho, livro ou selo de cera) -->
-          <img src="/images/Artigo-Icon-1000.webp"
-            srcset="/images/Artigo-Icon-400.webp 400w, /images/Artigo-Icon-800.webp 800w, /images/Artigo-Icon-1000.webp 1000w"
-            sizes="(max-width: 700px) 100vw, 33vw" alt="Ícone de Artigo" class="seal-img" loading="lazy">
-        </div>
-        <div class="codex-content">
-          <div class="codex-header">
-            <span class="codex-event" data-key="codex-event-1">EnGetec 2025 - Fatec ZL</span>
-            <span class="codex-date" data-key="codex-date-1">Dezembro 2025</span>
-          </div>
-          <h3 class="codex-title" data-key="codex-title-1">Arquitetura e Design Patterns aplicados ao SGPI com MySQL Database</h3>
-          <p class="codex-abstract" data-key="codex-abstract-1">
-            Artigo acadêmico detalhando a estruturação do Sistema de Gestão de Projetos Integradores (SGPI). 
-            A pesquisa foca na aplicação de padrões de design, arquitetura de software limpa e modelagem relacional para garantir escalabilidade.
-          </p>
-          <div class="codex-footer">
-            <span class="codex-author" data-key="codex-author-1">Kaique Caitano Dos Santos et al.</span>
-            <!-- Link para o PDF ou página da publicação -->
-            <a href="https://revista.fateczl.edu.br/index.php/engetec_revista/article/view/484" target="_blank" class="btn-outline btn-small" data-key="codex-link-1">Ler Códice</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- Códice Futuro: Espaço reservado para as próximas produções -->
-      <article class="codex-item codex-future reveal reveal-delay-1">
-        <div class="codex-seal">
-          <img src="/images/misterio_icon-1000.webp" alt="Ícone de Mistério" loading="lazy" class="seal-img">
-        </div>
-        <div class="codex-content">
-          <div class="codex-header">
-            <span class="codex-event" data-key="codex-event-future">Pesquisa em Andamento</span>
-            <span class="codex-date" data-key="codex-date-future">2026 - 2027</span>
-          </div>
-          <h3 class="codex-title" data-key="codex-title-future">Novos Manuscritos na Forja</h3>
-          <p class="codex-abstract" data-key="codex-abstract-future">
-            Pesquisas futuras focadas em inteligência artificial, integração de LLMs e Identity Security (autenticação e segurança de dados) aplicados à engenharia de software e APIs.
-          </p>
-          <div class="codex-footer">
-            <span class="codex-author" data-key="codex-author-future">Kaique Caitano Dos Santos</span>
-            <span class="codex-status">Aguardando Revelação...</span>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-
-  <section id="skills">
-    <div class="section-header reveal">
-      <span class="section-eyebrow" data-key="skills-eyebrow">Arsenal &amp; Grimório</span>
-      <h2 class="section-title" data-key="skills-title">Habilidades &amp; Ferramentas</h2>
-      <div class="section-divider">
-        <div class="divider-diamond"></div>
-      </div>
-    </div>
-
-    <div class="skills-inner">
-      <div class="skill-tome reveal">
-        <div class="tome-icon">
-          <img src="/images/engrenagem_icon-1000.webp"
-            srcset="/images/engrenagem_icon-400.webp 400w, /images/engrenagem_icon-800.webp 800w, /images/engrenagem_icon-1000.webp 1000w"
-            sizes="200px" alt="Engrenagem" class="avatar-image" loading="lazy">
-        </div>
-        <p class="tome-title" data-key="skill-cat-1">Backend & APIs</p>
-        <ul class="tome-list">
-          <li>Node.js / Express</li>
-          <li>Java (básico)</li>
-          <li>REST APIs + JWT</li>
-          <li>Zod Validation</li>
-          <li>Nodemailer</li>
-        </ul>
-      </div>
-      <div class="skill-tome reveal reveal-delay-1">
-        <div class="tome-icon">
-          <img src="/images/BD_icon-1000.webp"
-            srcset="/images/BD_icon-400.webp 400w, /images/BD_icon-800.webp 800w, /images/BD_icon-1000.webp 1000w"
-            sizes="200px" alt="Banco de Dados" class="avatar-image" loading="lazy">
-        </div>
-        <p class="tome-title" data-key="skill-cat-2">Banco de Dados</p>
-        <ul class="tome-list">
-          <li>MySQL</li>
-          <li>Transações & Rollback</li>
-          <li>Modelagem relacional</li>
-          <li>Migrations</li>
-        </ul>
-      </div>
-      <div class="skill-tome reveal reveal-delay-2">
-        <div class="tome-icon">
-          <img src="/images/frontend_icon2-1000.webp"
-            srcset="/images/frontend_icon2-400.webp 400w, /images/frontend_icon2-800.webp 800w, /images/frontend_icon2-1000.webp 1000w"
-            sizes="200px" alt="Frontend" class="avatar-image" loading="lazy">
-        </div>
-        <p class="tome-title" data-key="skill-cat-3">Frontend</p>
-        <ul class="tome-list">
-          <li>React.js / MUI</li>
-          <li>HTML / CSS / JS</li>
-          <li>React Native + Expo</li>
-          <li>TypeScript</li>
-        </ul>
-      </div>
-      <div class="skill-tome reveal reveal-delay-1">
-        <div class="tome-icon">
-          <img src="/images/designer_icon-1000.webp"
-            srcset="/images/designer_icon-400.webp 400w, /images/designer_icon-800.webp 800w, /images/designer_icon-1000.webp 1000w"
-            sizes="200px" alt="Design & UX" class="avatar-image" loading="lazy">
-        </div>
-        <p class="tome-title" data-key="skill-cat-4">Design & UX</p>
-        <ul class="tome-list">
-          <li>Figma</li>
-          <li>UX Personas / Empathy Map</li>
-          <li>Prototipagem lo-fi & hi-fi</li>
-          <li>Design Systems</li>
-        </ul>
-      </div>
-      <div class="skill-tome reveal reveal-delay-2">
-        <div class="tome-icon">
-          <img src="/images/qualidade_icon-1000.webp"
-            srcset="/images/qualidade_icon-400.webp 400w, /images/qualidade_icon-800.webp 800w, /images/qualidade_icon-1000.webp 1000w"
-            sizes="200px" alt="Qualidade" class="avatar-image" loading="lazy">
-        </div>
-        <p class="tome-title" data-key="skill-cat-5">Qualidade</p>
-        <ul class="tome-list">
-          <li>Jest / Supertest</li>
-          <li>React Testing Library</li>
-          <li>Swagger / OpenAPI</li>
-          <li>Postman</li>
-        </ul>
-      </div>
-      <div class="skill-tome reveal reveal-delay-3">
-        <div class="tome-icon">
-          <img src="/images/devops_icon-1000.webp"
-            srcset="/images/devops_icon-400.webp 400w, /images/devops_icon-800.webp 800w, /images/devops_icon-1000.webp 1000w"
-            sizes="200px" alt="DevOps & Ferramentas" class="avatar-image" loading="lazy">
-        </div>
-        <p class="tome-title" data-key="skill-cat-6">DevOps & Ferramentas</p>
-        <ul class="tome-list">
-          <li>Git / GitHub</li>
-          <li>Docker</li>
-          <li>Linux</li>
-          <li>Scrum / Kanban</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="journey">
-    <div class="section-header reveal">
-      <span class="section-eyebrow" data-key="journey-eyebrow">Registro de Aventuras</span>
-      <h2 class="section-title" data-key="journey-title">A Jornada</h2>
-      <div class="section-divider">
-        <div class="divider-diamond"></div>
-      </div>
-    </div>
-
-    <div class="timeline">
-      <div class="tl-item reveal">
-        <p class="tl-date" data-key="j-date-1">2026 – Presente</p>
-        <h3 class="tl-title" data-key="j-title-1">Desenvolvedor Full Stack & Tech Lead - SisLab</h3>
-        <p class="tl-desc" data-key="j-desc-1">
-          Construção do sistema institucional de reservas de laboratórios para a Fatec ZL. Liderança
-          de projeto, Full Stack e contribuição direta no design e prototipagem da interfaces.
-        </p>
-      </div>
-
-      <div class="tl-item reveal reveal-delay-1">
-        <p class="tl-date" data-key="j-date-5">Jun 2025 - Dez 2025</p>
-        <h3 class="tl-title" data-key="j-title-5">Produção Acadêmica</h3>
-        <p class="tl-desc" data-key="j-desc-5">
-          CoAutor do Artigo Arquitetura e Design Patterns aplicados ao Sistema Gerenciador de 
-          Projetos integradores com MySQL Database e Apresentado na EnGetec 2025 (Fatec ZL)
-        </p>
-      </div>
-
-      <div class="tl-item reveal reveal-delay-2">
-        <p class="tl-date" data-key="j-date-2">Jan 2025 - Jun 2026</p>
-        <h3 class="tl-title" data-key="j-title-2">Backend Lead & Project Leader - SGPI</h3>
-        <p class="tl-desc" data-key="j-desc-2">
-          Liderança técnica e de equipe no desenvolvimento do Sistema de Gestão de
-          Projetos Integradores. Responsável por arquitetura, revisão de código e entregas.
-        </p>
-      </div>
-
-      <div class="tl-item reveal reveal-delay-3">
-        <p class="tl-date" data-key="j-date-3">Ago 2025 - Dez 2025</p>
-        <h3 class="tl-title" data-key="j-title-3">Monitor de Engenharia de Software - Fatec ZL</h3>
-        <p class="tl-desc" data-key="j-desc-3">
-          Apoio a estudantes nas disciplinas de Engenharia de Software I e II, facilitando a
-          compreensão de padrões arquiteturais, metodologias ágeis e documentação de sistemas e os seus
-          artefatos.
-        </p>
-      </div>
-
-      <div class="tl-item reveal reveal-delay-4">
-        <p class="tl-date" data-key="j-date-4">Jun 2024 - Jun 2027 (Previsão)</p>
-        <h3 class="tl-title" data-key="j-title-4">Ingresso em DSM - Fatec Zona Leste</h3>
-        <p class="tl-desc" data-key="j-desc-4">
-          Início da formação como Tecnólogo em Desenvolvimento de Software Multiplataforma,
-          com foco em desenvolvimento web, mobile e Desktop.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="section-header reveal">
-      <span class="section-eyebrow" data-key="contact-eyebrow">Invocação &amp; Contato</span>
-      <h2 class="section-title" data-key="contact-title">Abrir um Pergaminho</h2>
-      <div class="section-divider">
-        <div class="divider-diamond"></div>
-      </div>
-    </div>
-
-    <div class="contact-inner reveal">
-      <p class="contact-intro" data-key="contact-intro">
-        Busca um backend para sua guilda?<br>
-        Tem uma quest interessante em mente?<br>
-        <strong>Invoque aqui.</strong>
-      </p>
-      <div class="contact-links">
-        <a href="mailto:kaiquecaitano334@gmail.com" class="contact-link">
-          <img src="/images/email_icon-1000.webp"
-            srcset="/images/email_icon-400.webp 400w, /images/email_icon-800.webp 800w, /images/email_icon-1000.webp 1000w"
-            sizes="200px" alt="Ícone de Carta" class="contact-img-icon" loading="lazy">
-          E-mail
-        </a>
-
-        <a href="https://www.linkedin.com/in/kaique-caitano-b68b902ba/" target="_blank" class="contact-link">
-          <img src="/images/linkedin_icon-1000.webp"
-            srcset="/images/linkedin_icon-400.webp 400w, /images/linkedin_icon-800.webp 800w, /images/linkedin_icon-1000.webp 1000w"
-            sizes="200px" alt="Ícone de Guilda" class="contact-img-icon" loading="lazy">
-          LinkedIn
-        </a>
-
-        <a href="https://github.com/kaique12santos" target="_blank" class="contact-link">
-          <img src="/images/github_icon-1000.webp"
-            srcset="/images/github_icon-400.webp 400w, /images/github_icon-800.webp 800w, /images/github_icon-1000.webp 1000w"
-            sizes="200px" alt="Ícone de Grimório" class="contact-img-icon" loading="lazy">
-          GitHub
-        </a>
-      </div>
-
-      <div class="profile-avatar-container">
-        <video class="avatar-animation" autoplay loop muted playsinline poster="/images/perfil(2)-1000.webp">
-          <source src="/images/Mago_video.mp4" type="video/mp4">
-          Seu navegador não suporta vídeos.
-        </video>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p class="footer-text">
-      <img src="/images/swords_24.svg" alt="Ícone de Espadas" loading="lazy">
-      <!-- <span class="material-symbols-outlined">swords</span> -->
-      <span data-key="footer-text">2026 &nbsp;·&nbsp; Kaique &nbsp;·&nbsp; Forjado com Node.js &amp; Café</span>
-      <img src="/images/swords_24.svg" alt="Ícone de Espadas" loading="lazy">
-      <!-- <span class="material-symbols-outlined">swords</span> -->
-    </p>
   </footer>
 
-  <script src="./js/content.js" defer></script>
-  <script src="./js/theme.js" defer></script>
-  <script src="./js/script.js" defer></script>
-
+  <dialog id="project-dialog" aria-labelledby="dialog-title" class="card m-auto w-[calc(100%-2rem)] max-w-2xl max-h-[85dvh] overflow-y-auto p-6 sm:p-8 text-slate-900 dark:text-slate-100 backdrop:bg-slate-950/75"></dialog>
+  <div id="toast" role="status" class="fixed bottom-6 inset-x-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 px-5 py-3.5 rounded-xl bg-slate-900 dark:bg-slate-800 border border-slate-700 text-white text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-opacity"></div>
 </body>
-
 </html>
