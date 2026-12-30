@@ -8,13 +8,32 @@
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Verde do Node.js */
+  --color-node-400: #56d364;
+  --color-node-500: #3fb950;
+  --color-node-600: #2ea043;
+  --color-node-700: #217a33;
+  --color-node-800: #1a6129;
+
+  /* Azul do TypeScript */
+  --color-ts-400: #6cb6ff;
+  --color-ts-500: #3178c6;
+  --color-ts-600: #2a68ad;
+  --color-ts-700: #235a97;
+
+  /* Superfícies escuras puxadas para o verde */
+  --color-slate-700: #2b4037;
+  --color-slate-800: #1b2c25;
+  --color-slate-900: #0c1713;
+  --color-slate-950: #040b08;
 }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
   button { cursor: pointer; }
   [hidden] { display: none !important; }
-  :focus-visible { outline: 2px solid var(--color-emerald-500); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--color-node-500); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, ::before, ::after { animation: none !important; transition: none !important; }
@@ -25,18 +44,36 @@
   .wrap { @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8; }
   .band { @apply border-y border-slate-200 dark:border-slate-800/80 bg-white/50 dark:bg-slate-900/30; }
   .card { @apply rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800; }
-  .eyebrow { @apply text-xs font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400 font-semibold; }
+  .eyebrow { @apply text-xs font-mono uppercase tracking-wider text-node-700 dark:text-node-400 font-semibold; }
+  .eyebrow::before { content: "// "; @apply text-ts-500 dark:text-ts-400; }
   .muted { @apply text-slate-600 dark:text-slate-400; }
   .chip { @apply px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300; }
-  .badge { @apply inline-block text-xs font-mono px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20; }
+  .badge { @apply inline-block text-xs font-mono px-2.5 py-1 rounded-lg bg-node-500/10 text-node-700 dark:text-node-400 border border-node-500/20; }
+  .badge-ts { @apply bg-ts-500/10 text-ts-700 dark:text-ts-400 border-ts-500/30; }
   .btn { @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm transition-colors; }
-  .btn-main { @apply bg-emerald-700 hover:bg-emerald-800 text-white; }
-  .btn-plain { @apply bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-slate-800 dark:text-slate-200; }
-  .icon-btn { @apply inline-flex items-center justify-center min-w-11 h-11 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors; }
-  .nav-link { @apply hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors; }
+  .btn-main { @apply bg-node-700 hover:bg-node-800 text-white dark:shadow-[0_0_28px_-6px] dark:shadow-node-500/60; }
+  .btn-plain { @apply bg-white dark:bg-slate-900 border border-ts-500/50 hover:border-ts-500 text-slate-800 dark:text-slate-200; }
+  .icon-btn { @apply inline-flex items-center justify-center min-w-11 h-11 px-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-node-700 dark:hover:text-node-400 transition-colors; }
+  .nav-link { @apply hover:text-node-700 dark:hover:text-node-400 transition-colors; }
   .menu-link { @apply block px-4 py-3 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900; }
-  .filter { @apply px-4 min-h-11 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-emerald-500/50 transition-colors; }
-  .filter[aria-pressed="true"] { @apply bg-emerald-700 border-emerald-700 text-white; }
-  .route { @apply px-2.5 min-h-9 rounded-lg text-xs font-mono bg-slate-800/60 text-slate-400 border border-transparent hover:text-slate-200 transition-colors whitespace-nowrap; }
-  .route[aria-pressed="true"] { @apply bg-emerald-500/15 text-emerald-400 border-emerald-500/30; }
+  .filter { @apply px-4 min-h-11 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-node-500/50 transition-colors; }
+  .filter[aria-pressed="true"] { @apply bg-node-700 border-node-700 text-white; }
+  /* Fundo do topo: verde do Node.js à esquerda, azul do TypeScript à direita, grade de pontos por cima. */
+  .hero-glow {
+    background-image:
+      radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-node-500) 14%, transparent) 1px, transparent 0),
+      radial-gradient(ellipse 50rem 32rem at 20% 25%, color-mix(in srgb, var(--color-node-500) var(--glow), transparent), transparent 70%),
+      radial-gradient(ellipse 44rem 34rem at 100% 100%, color-mix(in srgb, var(--color-ts-500) var(--glow), transparent), transparent 70%);
+    background-size: 28px 28px, auto, auto;
+    --glow: 12%;
+  }
+  .dark .hero-glow { --glow: 30%; }
+
+  /* Editor: cada linha leva o número por CSS, então ele não é copiado nem lido em voz alta. */
+  .code { counter-reset: line; }
+  .code-line { @apply grid grid-cols-[2.25rem_1fr]; counter-increment: line; }
+  .code-line::before { content: counter(line) / ""; @apply text-slate-500 text-right pr-4 select-none; }
+
+  .route { @apply px-2.5 min-h-10 text-xs font-mono text-slate-400 border-b-2 border-transparent hover:text-slate-200 transition-colors whitespace-nowrap; }
+  .route[aria-pressed="true"] { @apply bg-node-500/10 text-slate-100 border-node-500; }
 }

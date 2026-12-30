@@ -21,13 +21,15 @@ export const texts = {
   'nav.skip': { pt: 'Ir para o conteúdo', en: 'Skip to content' },
 
   'hero.badge': { pt: 'Disponível para estágio ou vaga júnior', en: 'Open to internship or junior roles' },
-  'hero.title': { pt: 'APIs bem estruturadas, do banco à documentação.', en: 'Well-structured APIs, from database to documentation.' },
+  'hero.title': { pt: 'APIs bem estruturadas, do banco à', en: 'Well-structured APIs, from database to' },
+  'hero.titleEnd': { pt: 'documentação.', en: 'documentation.' },
   'hero.text': {
     pt: 'Sou Kaique Caitano, desenvolvedor backend. Trabalho principalmente com Node.js e TypeScript, e também construo com Java e Spring Boot. Hoje faço estágio na Compass UOL, pelo programa de fellowship da AI/R.',
     en: "I'm Kaique Caitano, a backend developer. I work mainly with Node.js and TypeScript, and I also build with Java and Spring Boot. I'm currently an intern at Compass UOL, in the AI/R fellowship program.",
   },
   'hero.projects': { pt: 'Ver projetos', en: 'View projects' },
   'hero.contact': { pt: 'Entrar em contato', en: 'Get in touch' },
+  'hero.scroll': { pt: 'Ver mais', en: 'See more' },
   'terminal.demo': { pt: 'Demonstração', en: 'Demo' },
 
   'about.eyebrow': { pt: 'Sobre mim', en: 'About me' },

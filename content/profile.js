@@ -13,18 +13,18 @@ export const profile = {
   resume: '/Kaique-Caitano-Curriculo.pdf',
 };
 
-// Respostas do terminal de demonstração.
+// Código mostrado no editor do topo. Os tipos da interface são montados a partir dos dados.
 export const terminal = {
   profile: {
-    name: 'Kaique Caitano dos Santos',
+    name: 'Kaique Caitano',
     role: 'Backend Developer',
-    location: 'São Paulo, BR',
-    education: 'Fatec Zona Leste',
-    graduation: '2027-12',
-    open_to_work: true,
+    internship: 'Compass UOL · AI/R',
+    stack: ['Node.js', 'TypeScript', 'Java'],
+    focus: ['APIs', { pt: 'Banco de dados', en: 'Databases' }, { pt: 'Documentação', en: 'Documentation' }],
+    openTo: { pt: 'Estágio / Júnior', en: 'Internship / Junior' },
   },
   stack: {
-    backend: ['Node.js', 'Express', 'NestJS', 'Java', 'Spring Boot'],
+    backend: ['Node.js', 'TypeScript', 'Express', 'NestJS', 'Java', 'Spring Boot'],
     database: ['MySQL', 'MongoDB', 'SQLite', 'Oracle'],
     testing: ['JUnit', 'Vitest', 'Postman'],
     devops: ['Docker', 'GitHub Actions'],
