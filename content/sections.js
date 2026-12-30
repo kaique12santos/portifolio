@@ -1,3 +1,13 @@
+// Medalhas do Credly mais ligadas a backend e nuvem. Os nomes ficam no idioma original.
+export const badges = [
+  { name: 'Google Cloud Computing Foundations Certificate', by: 'Google Cloud, 2026' },
+  { name: 'Build a Secure Google Cloud Network', by: 'Google Cloud, 2026' },
+  { name: 'Implement Load Balancing on Compute Engine', by: 'Google Cloud, 2026' },
+  { name: 'Set Up an App Dev Environment on Google Cloud', by: 'Google Cloud, 2026' },
+  { name: 'Prepare Data for ML APIs on Google Cloud', by: 'Google Cloud, 2026' },
+  { name: 'Python Essentials 1', by: 'Cisco, 2025' },
+];
+
 // Cursos do currículo. Os nomes ficam no idioma original.
 export const courses = [
   { name: 'Arquitetura de Software & Design de Sistemas Modernos', by: 'Udemy, 2026' },
@@ -17,16 +27,16 @@ export const numbers = [
   { value: '35+', label: { pt: 'rotas REST no SisLab', en: 'REST routes in SisLab' } },
   { value: '300+', label: { pt: 'testes automatizados no TattooFlow', en: 'automated tests in TattooFlow' } },
   { value: '11', label: { pt: 'stacks comparadas no Steam Node Lab', en: 'stacks compared in Steam Node Lab' } },
-  { value: '1', label: { pt: 'artigo publicado na EnGeTec', en: 'paper published in EnGeTec' } },
+  { value: '2', label: { pt: 'artigos aceitos, um já publicado', en: 'papers accepted, one already published' } },
 ];
 
 export const stack = [
-  { icon: 'code', name: { pt: 'Backend e APIs', en: 'Backend & APIs' }, items: ['Node.js', 'Express', 'NestJS', 'Java', 'Spring Boot', 'Python', 'REST', 'JWT', 'Zod'] },
+  { icon: 'code', name: { pt: 'Backend e APIs', en: 'Backend & APIs' }, items: ['Node.js', 'TypeScript', 'Express', 'NestJS', 'Java', 'Spring Boot', 'Python', 'REST', 'JWT', 'Zod'] },
   {
     icon: 'database', name: { pt: 'Banco de dados', en: 'Databases' },
     items: ['MySQL', 'MongoDB', 'SQLite', 'Oracle', 'SQL Server', 'Flyway', { pt: 'Transações', en: 'Transactions' }, { pt: 'Modelagem relacional', en: 'Relational modeling' }],
   },
-  { icon: 'screen', name: { pt: 'Frontend e mobile', en: 'Frontend & mobile' }, items: ['React', 'Next.js', 'MUI', 'TypeScript', 'Vue + Ionic', 'React Native + Expo'] },
+  { icon: 'screen', name: { pt: 'Frontend e mobile', en: 'Frontend & mobile' }, items: ['React', 'Next.js', 'MUI', 'Vue + Ionic', 'React Native + Expo'] },
   {
     icon: 'check', name: { pt: 'Qualidade', en: 'Quality' },
     items: ['JUnit', 'Vitest', { pt: 'Testes de contrato', en: 'Contract testing' }, 'OpenAPI / Swagger', 'Postman'],
@@ -36,10 +46,10 @@ export const stack = [
 ];
 
 export const levels = [
-  { name: { pt: 'Uso principal', en: 'Main tools' }, items: ['Node.js', 'Express', 'MySQL', 'REST + JWT', 'React + MUI', 'Git'] },
+  { name: { pt: 'Uso principal', en: 'Main tools' }, items: ['Node.js', 'TypeScript', 'Express', 'MySQL', 'REST + JWT', 'React + MUI', 'Git'] },
   {
     name: { pt: 'Já usei em projeto', en: 'Used in projects' },
-    items: ['Java + Spring Boot', 'NestJS', 'TypeScript', 'MongoDB', 'Docker', 'GitHub Actions', 'JUnit', 'Vitest', 'Vue + Ionic', 'React Native'],
+    items: ['Java + Spring Boot', 'NestJS', 'MongoDB', 'Docker', 'GitHub Actions', 'JUnit', 'Vitest', 'Vue + Ionic', 'React Native'],
   },
   {
     name: { pt: 'Estudando', en: 'Currently learning' },
@@ -48,6 +58,16 @@ export const levels = [
 ];
 
 export const experience = [
+  {
+    current: true,
+    period: { pt: 'Nov 2026 – Fev 2027', en: 'Nov 2026 – Feb 2027' },
+    title: { pt: 'Estagiário · Programa Fellowship AI/R', en: 'Intern · AI/R Fellowship Program' },
+    place: 'AI/R · Compass UOL',
+    text: {
+      pt: 'Estágio com Node.js e TypeScript, de 23 de novembro de 2026 a 12 de fevereiro de 2027.',
+      en: 'Internship working with Node.js and TypeScript, from November 23, 2026 to February 12, 2027.',
+    },
+  },
   {
     period: { pt: 'Fev – Jun 2026', en: 'Feb – Jun 2026' },
     title: { pt: 'Tech Lead e Desenvolvedor Full Stack', en: 'Tech Lead and Full Stack Developer' },
@@ -88,6 +108,6 @@ export const experience = [
     period: { pt: '2024 – Dez 2027 (previsão)', en: '2024 – Dec 2027 (expected)' },
     title: { pt: 'Tecnólogo em Desenvolvimento de Software Multiplataforma', en: 'Undergraduate technology degree in Multiplatform Software Development' },
     place: 'Fatec Zona Leste',
-    text: null,
+    text: { pt: 'Cursando o 6º semestre.', en: 'Currently in the sixth semester.' },
   },
 ];

@@ -5,6 +5,9 @@ export const profile = {
   github: 'https://github.com/kaique12santos',
   linkedin: 'https://www.linkedin.com/in/kaiquecaitanodev',
   paper: 'https://revista.fateczl.edu.br/index.php/engetec_revista/article/view/484',
+  tattooflow: 'https://github.com/kaique12santos/TatooFlow',
+  // Endereço do perfil público no Credly. Com null, o botão some.
+  credly: null,
   aiNotes: 'https://github.com/kaique12santos/IA-LAB',
   // Para atualizar o currículo, troque o PDF mantendo o nome. Com null, os botões somem.
   resume: '/Kaique-Caitano-Curriculo.pdf',

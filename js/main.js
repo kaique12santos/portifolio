@@ -1,6 +1,6 @@
 import { profile, terminal } from '../content/profile.js';
 import { projects } from '../content/projects.js';
-import { numbers, stack, levels, experience, courses } from '../content/sections.js';
+import { numbers, stack, levels, experience, badges, courses } from '../content/sections.js';
 import { lang, pick, t, toggleLanguage, translatePage } from './i18n.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -58,7 +58,9 @@ function renderSections() {
       </div>
     </li>`);
 
-  $('#courses').innerHTML = html(courses, (course) => `<li><span class="font-medium">${esc(course.name)}</span><br><span class="muted">${esc(course.by)}</span></li>`);
+  const course = (c) => `<li><span class="font-medium">${esc(c.name)}</span><br><span class="muted">${esc(c.by)}</span></li>`;
+  $('#badges').innerHTML = html(badges, course);
+  $('#courses').innerHTML = html(courses, course);
 }
 
 /* Terminal */
@@ -151,7 +153,11 @@ function setMenu(open) {
   $('#menu-button').setAttribute('aria-expanded', open);
 }
 
-$$('[data-link]').forEach((a) => { a.href = profile[a.dataset.link]; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+$$('[data-link]').forEach((a) => {
+  const url = profile[a.dataset.link];
+  if (!url) { a.hidden = true; return; }
+  a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+});
 $$('[data-whatsapp]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
 $$('[data-email]').forEach((a) => { a.href = `mailto:${profile.email}`; a.textContent = profile.email; });
 $$('[data-resume]').forEach((a) => { if (profile.resume) { a.href = profile.resume; a.hidden = false; } });

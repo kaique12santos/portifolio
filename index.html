@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Kaique Caitano | Desenvolvedor Backend</title>
-  <meta name="description" content="Desenvolvedor backend em São Paulo. APIs REST com Node.js, Java e SQL, projetos com testes e um artigo publicado.">
+  <meta name="description" content="Desenvolvedor backend em São Paulo. APIs REST com Node.js, TypeScript e Java, projetos com testes e artigos acadêmicos.">
   <link rel="canonical" href="https://kaiquecaitanodev.vercel.app/">
 
   <!-- Ícones -->
@@ -19,12 +19,12 @@
   <meta property="og:url" content="https://kaiquecaitanodev.vercel.app/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Kaique Caitano | Desenvolvedor Backend">
-  <meta property="og:description" content="APIs REST com Node.js, Java e SQL, projetos com testes e um artigo publicado.">
+  <meta property="og:description" content="APIs REST com Node.js, TypeScript e Java, projetos com testes e artigos acadêmicos.">
   <meta property="og:image" content="https://kaiquecaitanodev.vercel.app/images/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kaique Caitano, desenvolvedor backend. Node.js, Java, MySQL e Docker.">
+  <meta property="og:image:alt" content="Kaique Caitano, desenvolvedor backend. Node.js, TypeScript, Java e MySQL.">
   <meta name="twitter:card" content="summary_large_image">
   <script>
     // Aplica o tema salvo antes de desenhar a página, para não piscar.
@@ -170,15 +170,22 @@
           <p class="eyebrow" data-t="research.eyebrow"></p>
           <h2 class="text-3xl font-bold mt-2" data-t="research.title"></h2>
         </div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <article class="card lg:col-span-7 p-6 sm:p-8 flex flex-col items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="card p-6 sm:p-8 flex flex-col items-start">
             <span class="badge" data-t="paper.badge"></span>
             <h3 class="text-xl font-bold mt-4" data-t="paper.title"></h3>
             <p class="text-sm muted mt-3 leading-relaxed" data-t="paper.text"></p>
             <p class="text-sm muted mt-3 mb-6" data-t="paper.authors"></p>
             <a data-link="paper" class="btn btn-main mt-auto px-4 py-3" data-t="paper.link"></a>
           </article>
-          <article class="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-start">
+          <article class="card p-6 sm:p-8 flex flex-col items-start">
+            <span class="badge badge-ts" data-t="paper2.badge"></span>
+            <h3 class="text-xl font-bold mt-4" data-t="paper2.title"></h3>
+            <p class="text-sm muted mt-3 leading-relaxed" data-t="paper2.text"></p>
+            <p class="text-sm muted mt-3 mb-6" data-t="paper.authors"></p>
+            <a data-link="tattooflow" class="btn btn-plain mt-auto px-4 py-3" data-t="paper2.link"></a>
+          </article>
+          <article class="lg:col-span-2 p-6 sm:p-8 rounded-2xl bg-slate-100/70 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-start">
             <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/20" data-t="next.badge"></span>
             <h3 class="text-xl font-bold mt-4" data-t="next.title"></h3>
             <p class="text-sm muted mt-3 mb-6 leading-relaxed" data-t="next.text"></p>
@@ -196,7 +203,12 @@
         </div>
         <ol id="experience-list" class="border-l-2 border-slate-200 dark:border-slate-800 ml-2 space-y-8"></ol>
         <div class="card p-6 mt-8">
-          <h3 class="text-lg font-bold mb-4" data-t="courses.title"></h3>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg font-bold" data-t="badges.title"></h3>
+            <a data-link="credly" class="btn btn-plain px-4 py-2.5" data-t="badges.link"></a>
+          </div>
+          <ul id="badges" class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm"></ul>
+          <h3 class="text-lg font-bold mt-8 mb-4" data-t="courses.title"></h3>
           <ul id="courses" class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm"></ul>
           <h3 class="text-lg font-bold mt-8 mb-2" data-t="languages.title"></h3>
           <p class="text-sm muted" data-t="languages.text"></p>

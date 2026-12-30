@@ -3,8 +3,8 @@
 export const texts = {
   'meta.title': { pt: 'Kaique Caitano | Desenvolvedor Backend', en: 'Kaique Caitano | Backend Developer' },
   'meta.description': {
-    pt: 'Desenvolvedor backend em São Paulo. APIs REST com Node.js, Java e SQL, projetos com testes e um artigo publicado.',
-    en: 'Backend developer in São Paulo. REST APIs with Node.js, Java and SQL, tested projects and a published paper.',
+    pt: 'Desenvolvedor backend em São Paulo. APIs REST com Node.js, TypeScript e Java, projetos com testes e artigos acadêmicos.',
+    en: 'Backend developer in São Paulo. REST APIs with Node.js, TypeScript and Java, tested projects and academic papers.',
   },
 
   'nav.label': { pt: 'Principal', en: 'Main' },
@@ -23,8 +23,8 @@ export const texts = {
   'hero.badge': { pt: 'Disponível para estágio ou vaga júnior', en: 'Open to internship or junior roles' },
   'hero.title': { pt: 'APIs bem estruturadas, do banco à documentação.', en: 'Well-structured APIs, from database to documentation.' },
   'hero.text': {
-    pt: 'Sou Kaique Caitano, desenvolvedor backend. Trabalho principalmente com Node.js e MySQL, e também construo com Java e Spring Boot. Liderei o desenvolvimento de dois sistemas institucionais na Fatec Zona Leste.',
-    en: "I'm Kaique Caitano, a backend developer. I work mainly with Node.js and MySQL, and I also build with Java and Spring Boot. I led the development of two systems for Fatec Zona Leste, a public college in São Paulo.",
+    pt: 'Sou Kaique Caitano, desenvolvedor backend. Trabalho principalmente com Node.js e TypeScript, e também construo com Java e Spring Boot. Hoje faço estágio na Compass UOL, pelo programa de fellowship da AI/R.',
+    en: "I'm Kaique Caitano, a backend developer. I work mainly with Node.js and TypeScript, and I also build with Java and Spring Boot. I'm currently an intern at Compass UOL, in the AI/R fellowship program.",
   },
   'hero.projects': { pt: 'Ver projetos', en: 'View projects' },
   'hero.contact': { pt: 'Entrar em contato', en: 'Get in touch' },
@@ -33,12 +33,12 @@ export const texts = {
   'about.eyebrow': { pt: 'Sobre mim', en: 'About me' },
   'about.title': { pt: 'Backend, trabalho em equipe e documentação.', en: 'Backend, teamwork and documentation.' },
   'about.p1': {
-    pt: 'Estudo Desenvolvimento de Software Multiplataforma na Fatec Zona Leste, com formatura prevista para dezembro de 2027. Meu foco é backend: modelagem de dados, regras de negócio e APIs REST.',
-    en: 'I study Multiplatform Software Development at Fatec Zona Leste and expect to graduate in December 2027. My focus is backend: data modeling, business rules and REST APIs.',
+    pt: 'Estou no 6º semestre de Desenvolvimento de Software Multiplataforma na Fatec Zona Leste, com formatura prevista para dezembro de 2027. Meu foco é backend: modelagem de dados, regras de negócio e APIs REST.',
+    en: 'I am in my sixth semester of Multiplatform Software Development at Fatec Zona Leste, a public college in São Paulo, and expect to graduate in December 2027. My focus is backend: data modeling, business rules and REST APIs.',
   },
   'about.p2': {
-    pt: 'Comecei liderando o backend do SGPI, sistema que organiza as entregas dos projetos da faculdade, com uma equipe de quatro desenvolvedores. Depois fui monitor de Engenharia de Software e assumi a liderança técnica do SisLab, de reserva de laboratórios.',
-    en: 'I started by leading the backend of SGPI, a system that organizes student project submissions, with a team of four developers. I then worked as a Software Engineering teaching assistant and became tech lead of SisLab, a lab booking system.',
+    pt: 'Comecei liderando o backend do SGPI, sistema que organiza as entregas dos projetos da faculdade, com uma equipe de quatro desenvolvedores. Depois fui monitor de Engenharia de Software e assumi a liderança técnica do SisLab, de reserva de laboratórios. Agora sou estagiário na Compass UOL, onde trabalho com Node.js e TypeScript.',
+    en: 'I started by leading the backend of SGPI, a system that organizes student project submissions, with a team of four developers. I then worked as a Software Engineering teaching assistant and became tech lead of SisLab, a lab booking system. I am now an intern at Compass UOL, working with Node.js and TypeScript.',
   },
   'about.p3': {
     pt: 'Gosto de código que outra pessoa consiga entender e manter. Por isso separo responsabilidades, registro decisões e documento as rotas.',
@@ -79,6 +79,16 @@ export const texts = {
   },
   'paper.authors': { pt: 'Kaique Caitano dos Santos e coautores', en: 'Kaique Caitano dos Santos and co-authors' },
   'paper.link': { pt: 'Ler artigo', en: 'Read paper (in Portuguese)' },
+  'paper2.badge': { pt: 'Aprovado · Aguardando publicação', en: 'Accepted · Awaiting publication' },
+  'paper2.title': {
+    pt: 'Arquitetura Baseada em Conectores para Resiliência e Interoperabilidade de APIs: Um Estudo de Caso no Sistema TattooFlow com Integração de LLM e Bots',
+    en: 'Connector-Based Architecture for API Resilience and Interoperability: A Case Study of the TattooFlow System with LLM and Bot Integration',
+  },
+  'paper2.text': {
+    pt: 'Proposta de conectores que separam IA, mensagens e redes sociais da regra de negócio. Com Strategy e inversão de dependência em Spring Boot, um provedor pode ser trocado sem mudar o núcleo do sistema.',
+    en: 'Proposes connectors that keep AI, messaging and social media apart from the business rules. With Strategy and dependency inversion in Spring Boot, a provider can be replaced without changing the core system.',
+  },
+  'paper2.link': { pt: 'Ver código do TattooFlow', en: 'View TattooFlow code' },
   'next.badge': { pt: 'Em estudo', en: 'Currently studying' },
   'next.title': { pt: 'LLMs e segurança de identidade em APIs', en: 'LLMs and identity security in APIs' },
   'next.text': {
@@ -90,6 +100,8 @@ export const texts = {
   'experience.eyebrow': { pt: 'Trajetória', en: 'Background' },
   'experience.title': { pt: 'Experiência e formação', en: 'Experience and education' },
 
+  'badges.title': { pt: 'Certificados e medalhas', en: 'Certificates and badges' },
+  'badges.link': { pt: 'Ver no Credly', en: 'View on Credly' },
   'courses.title': { pt: 'Cursos', en: 'Courses (original titles)' },
   'languages.title': { pt: 'Idiomas', en: 'Languages' },
   'languages.text': {
